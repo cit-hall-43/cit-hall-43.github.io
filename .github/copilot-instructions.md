@@ -18,7 +18,7 @@ This repository is a Jekyll-based static site for Taipei Church Hall 43, hosted 
   3. Start the server with `bundle exec jekyll serve` (site at `http://localhost:4000`).
 - **No Automated Tests:** This repo does not use automated tests or CI/CD pipelines.
 - **Deployment:** Pushed changes to `main` are automatically published via GitHub Pages.
-- **Git Commit Messages**: All commit messages must follow the Conventional Commits format (see https://www.conventionalcommits.org/).
+- **Git Commit Messages**: Messages generated with VS Code or Copilot must follow `type(scope)!: description` from [Conventional Commits](https://www.conventionalcommits.org/). Use a standard type such as `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, or `revert`; scope and `!` are optional. Keep the description concise and specific, and use a body or `BREAKING CHANGE:` footer only when useful. Do not add a prefix, emoji, or quotation marks.
 
 ## Project-Specific Conventions
 - **Language:** Content is primarily in Traditional Chinese; filenames and folder names may use Chinese characters.

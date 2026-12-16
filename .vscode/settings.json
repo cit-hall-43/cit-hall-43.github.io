@@ -1,0 +1,7 @@
+{
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "text": "Write every generated commit message using Conventional Commits: type(scope)!: description. Use a standard type such as feat, fix, docs, style, refactor, perf, test, build, ci, chore, or revert; scope and ! are optional. Keep the description concise and specific. Use a body or BREAKING CHANGE: footer only when useful. Do not add a prefix, emoji, or surrounding quotation marks."
+    }
+  ]
+}
