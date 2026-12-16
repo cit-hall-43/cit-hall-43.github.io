@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" id="meta-theme-color" content="#FFFDF9" />
   <title>數學小冒險：個位數加減法</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Nunito (圓潤數字) & Noto Sans TC (繁體中文) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Nunito:wght@700;800;900&display=swap"
+    rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -33,6 +37,57 @@
   </script>
 
   <style>
+    /* ============================================================================
+       低藍光護眼主題 CSS 變數 (日間暖奶油 vs 夜間暖炭黑)
+       ============================================================================ */
+    :root {
+      --bg-outer: #F3EFE6;
+      --bg-shell: #FFFDF9;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F8F5EE;
+      --bg-key: #FFFFFF;
+      --bg-pill: #F1EDE4;
+      --bg-answer: rgba(224, 242, 254, 0.72);
+      --border-main: #EFE6D5;
+      --border-strong: #DFD3BE;
+      --border-accent: #38BDF8;
+      --text-primary: #2D3142;
+      --text-secondary: #6E6A63;
+      --text-answer: #0369A1;
+      --shadow-key: #D6CCB8;
+      --shadow-clear: #FDA4AF;
+      --shadow-submit: #059669;
+      --shadow-start: #D97706;
+      --slider-track: #E5DEC9;
+      --accent-primary: #38BDF8;
+      --ten-cell-bg: #FFFFFF;
+      --ten-grid-bg: #F3EFE6;
+    }
+
+    [data-theme="dark"] {
+      --bg-outer: #0E1015;
+      --bg-shell: #16181F;
+      --bg-card: #20232D;
+      --bg-subtle: #272B37;
+      --bg-key: #252934;
+      --bg-pill: #2A2E3B;
+      --bg-answer: rgba(251, 191, 36, 0.12);
+      --border-main: #2D313F;
+      --border-strong: #3B4052;
+      --border-accent: #FBBF24;
+      --text-primary: #F4EFE6;
+      --text-secondary: #A6A095;
+      --text-answer: #FBBF24;
+      --shadow-key: #0D0F14;
+      --shadow-clear: #881337;
+      --shadow-submit: #065F46;
+      --shadow-start: #B45309;
+      --slider-track: #2D313F;
+      --accent-primary: #FBBF24;
+      --ten-cell-bg: #1A1D26;
+      --ten-grid-bg: #272B37;
+    }
+
     /* 全局防選取、防雙擊縮放與流暢觸控設定 */
     * {
       -webkit-tap-highlight-color: transparent;
@@ -41,27 +96,31 @@
       touch-action: manipulation;
     }
 
-    html, body {
+    html,
+    body {
       height: 100%;
       margin: 0;
       padding: 0;
       overflow: hidden;
-      background-color: #F1F5F9;
-      color: #1E293B;
+      background-color: var(--bg-outer);
+      color: var(--text-primary);
       font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     /* 手機優先容器：在桌機置中顯示為精緻行動裝置框，在手機佔滿 100dvh */
     #app-shell {
       height: 100dvh;
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       margin: 0 auto;
-      background-color: #FFFDF7;
+      background-color: var(--bg-shell);
+      color: var(--text-primary);
       position: relative;
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
     }
 
     @media (min-width: 500px) {
@@ -69,79 +128,181 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: radial-gradient(circle at top, #E0F2FE 0%, #FEF9C3 50%, #F1F5F9 100%);
+        background: radial-gradient(circle at top, var(--bg-subtle) 0%, var(--bg-outer) 100%);
       }
+
       #app-shell {
         height: 94dvh;
         max-height: 840px;
         border-radius: 32px;
-        box-shadow: 0 20px 50px -12px rgba(30, 41, 59, 0.18), 0 0 0 6px #FFFFFF;
+        box-shadow: 0 22px 55px -12px rgba(0, 0, 0, 0.28), 0 0 0 6px var(--bg-card);
       }
+    }
+
+    /* 語意化主題表面與文字輔助類別 */
+    .surface-card {
+      background-color: var(--bg-card);
+      border-color: var(--border-main);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-main);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .text-main {
+      color: var(--text-primary);
+      transition: color 0.25s ease;
+    }
+
+    .text-muted {
+      color: var(--text-secondary);
+      transition: color 0.25s ease;
     }
 
     /* 3D 實體按壓感按鈕樣式 */
     .btn-3d {
-      transition: transform 0.08s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.08s ease;
+      transition: transform 0.08s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.08s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
     }
-    .btn-3d:active, .btn-3d.pressed {
+
+    .btn-3d:active,
+    .btn-3d.pressed {
       transform: translateY(4px);
-      box-shadow: 0 1px 0 var(--shadow-color, #CBD5E1) !important;
+      box-shadow: 0 1px 0 var(--shadow-color, var(--shadow-key)) !important;
     }
 
     .key-num {
-      --shadow-color: #CBD5E1;
-      box-shadow: 0 5px 0 #CBD5E1;
+      background-color: var(--bg-key);
+      border-color: var(--border-main);
+      color: var(--text-primary);
+      --shadow-color: var(--shadow-key);
+      box-shadow: 0 5px 0 var(--shadow-key);
     }
+
     .key-clear {
-      --shadow-color: #FDA4AF;
-      box-shadow: 0 5px 0 #FDA4AF;
+      --shadow-color: var(--shadow-clear);
+      box-shadow: 0 5px 0 var(--shadow-clear);
     }
+
+    [data-theme="dark"] .key-clear {
+      background-color: rgba(251, 113, 133, 0.16);
+      border-color: rgba(251, 113, 133, 0.4);
+      color: #FDA4AF;
+    }
+
     .key-submit {
-      --shadow-color: #059669;
-      box-shadow: 0 5px 0 #059669;
+      --shadow-color: var(--shadow-submit);
+      box-shadow: 0 5px 0 var(--shadow-submit);
     }
+
     .btn-start {
-      --shadow-color: #D97706;
-      box-shadow: 0 6px 0 #D97706;
+      --shadow-color: var(--shadow-start);
+      box-shadow: 0 6px 0 var(--shadow-start);
+    }
+
+    /* 深色模式下題型卡片與答案框微調 */
+    .mode-card-active {
+      border-color: var(--border-accent) !important;
+      background-color: rgba(56, 189, 248, 0.12) !important;
+    }
+
+    [data-theme="dark"] .mode-card-active {
+      background-color: rgba(251, 191, 36, 0.14) !important;
+    }
+
+    .answer-box-default {
+      border-color: var(--border-accent);
+      background-color: var(--bg-answer);
+      color: var(--text-answer);
     }
 
     /* 溫柔水平搖晃動畫（答錯時不給強烈紅叉，而是溫柔提醒） */
     @keyframes gentleWiggle {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px); }
-      40% { transform: translateX(8px); }
-      60% { transform: translateX(-6px); }
-      80% { transform: translateX(6px); }
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      20% {
+        transform: translateX(-8px);
+      }
+
+      40% {
+        transform: translateX(8px);
+      }
+
+      60% {
+        transform: translateX(-6px);
+      }
+
+      80% {
+        transform: translateX(6px);
+      }
     }
+
     .animate-wiggle {
       animation: gentleWiggle 0.45s ease-in-out;
     }
 
     /* 答對彈跳動畫 */
     @keyframes popSuccess {
-      0% { transform: scale(1); }
-      40% { transform: scale(1.16); }
-      75% { transform: scale(0.95); }
-      100% { transform: scale(1); }
+      0% {
+        transform: scale(1);
+      }
+
+      40% {
+        transform: scale(1.16);
+      }
+
+      75% {
+        transform: scale(0.95);
+      }
+
+      100% {
+        transform: scale(1);
+      }
     }
+
     .animate-pop {
       animation: popSuccess 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     /* 漂浮吉祥物動畫 */
     @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(2deg); }
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-6px) rotate(2deg);
+      }
     }
+
     .animate-float {
       animation: floatSlow 3s ease-in-out infinite;
     }
 
     /* 游標閃爍 */
     @keyframes cursorBlink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
+
+      0%,
+      49% {
+        opacity: 1;
+      }
+
+      50%,
+      100% {
+        opacity: 0;
+      }
     }
+
     .cursor-blink {
       animation: cursorBlink 1s infinite;
     }
@@ -152,31 +313,35 @@
       appearance: none;
       height: 12px;
       border-radius: 999px;
-      background: #E2E8F0;
+      background: var(--slider-track);
       outline: none;
+      transition: background 0.25s ease;
     }
+
     input[type="range"].kids-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: #38BDF8;
-      border: 4px solid #FFFFFF;
-      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.45);
+      background: var(--accent-primary);
+      border: 4px solid var(--bg-card);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
       cursor: pointer;
-      transition: transform 0.12s ease;
+      transition: transform 0.12s ease, background-color 0.25s ease;
     }
+
     input[type="range"].kids-slider::-webkit-slider-thumb:active {
       transform: scale(1.18);
     }
+
     input[type="range"].kids-slider::-moz-range-thumb {
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: #38BDF8;
-      border: 4px solid #FFFFFF;
-      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.45);
+      background: var(--accent-primary);
+      border: 4px solid var(--bg-card);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
       cursor: pointer;
     }
 
@@ -185,15 +350,48 @@
       transition: max-height 0.32s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, margin 0.25s ease;
       overflow: hidden;
     }
+
+    .ten-frame-grid {
+      background-color: var(--ten-grid-bg);
+      border-color: var(--border-strong);
+    }
+
+    .ten-frame-cell {
+      background-color: var(--ten-cell-bg);
+      border-color: var(--border-main);
+    }
   </style>
 </head>
+
 <body>
   <div id="app-shell">
     <!-- ==================== 1. 首頁設定畫面 (Setup Screen) ==================== -->
     <section id="screen-start" class="flex-1 flex flex-col justify-between p-4 sm:p-5 overflow-y-auto">
+      <!-- 頂部護眼模式與音效快速列 -->
+      <div class="flex items-center justify-between w-full shrink-0 mb-1">
+        <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full surface-subtle border text-muted">
+          👁️ 兒童低藍光設計
+        </span>
+        <div class="flex items-center gap-1.5">
+          <!-- 護眼深色模式切換鈕 -->
+          <button type="button" data-theme-toggle aria-label="切換護眼深色模式"
+            class="h-10 px-3 rounded-2xl surface-card border-2 font-black text-xs flex items-center gap-1.5 active:scale-95 transition">
+            <span class="theme-icon text-base">🌙</span>
+            <span class="theme-label">護眼</span>
+          </button>
+          <!-- 音效切換鈕 -->
+          <button type="button" data-mute-toggle aria-label="切換音效"
+            class="w-10 h-10 rounded-2xl surface-card border-2 flex items-center justify-center active:scale-95 transition">
+            <span class="sound-on-icon text-base">🔊</span>
+            <span class="sound-off-icon text-base hidden">🔇</span>
+          </button>
+        </div>
+      </div>
+
       <!-- 頂部品牌與吉祥物 -->
-      <header class="text-center pt-0.5">
-        <div class="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-yellow-100 border-4 border-sunny shadow-sm mb-1.5 animate-float">
+      <header class="text-center">
+        <div
+          class="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-amber-400/20 border-4 border-amber-400 shadow-sm mb-1.5 animate-float">
           <!-- 可愛貓頭鷹數學夥伴 SVG -->
           <svg viewBox="0 0 100 100" class="w-13 h-13 sm:w-16 sm:h-16" aria-hidden="true">
             <circle cx="50" cy="54" r="36" fill="#38BDF8" />
@@ -210,15 +408,16 @@
             <!-- 腮紅與小嘴巴 -->
             <ellipse cx="25" cy="56" rx="5" ry="3" fill="#FB7185" opacity="0.65" />
             <ellipse cx="75" cy="56" rx="5" ry="3" fill="#FB7185" opacity="0.65" />
-            <path d="M46 54 L54 54 L50 61 Z" fill="#FACC15" stroke="#D97706" stroke-width="1.5" stroke-linejoin="round" />
+            <path d="M46 54 L54 54 L50 61 Z" fill="#FACC15" stroke="#D97706" stroke-width="1.5"
+              stroke-linejoin="round" />
             <!-- 小皇冠星星 -->
             <polygon points="50,6 53,13 60,13 54,17 56,24 50,20 44,24 46,17 40,13 47,13" fill="#FACC15" />
           </svg>
         </div>
-        <h1 class="text-2xl font-black tracking-tight text-slateDark">
+        <h1 class="text-2xl font-black tracking-tight text-main">
           數學小冒險
         </h1>
-        <p class="text-xs sm:text-sm font-bold text-slate-500 mt-0.5">
+        <p class="text-xs sm:text-sm font-bold text-muted mt-0.5">
           小學一年級・個位數加減法練習
         </p>
       </header>
@@ -226,69 +425,77 @@
       <!-- 1. 練習題型選擇卡片 (3 種小一核心題型) -->
       <div class="my-2">
         <div class="flex items-center justify-between mb-1.5 px-1">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">1. 選擇練習題型</span>
-          <span id="selected-mode-hint" class="text-xs font-bold text-sky-600">個位數全範圍混合</span>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-muted">1. 選擇練習題型</span>
+          <span id="selected-mode-hint" class="text-xs font-bold text-amber-500">個位數全範圍混合</span>
         </div>
 
         <div class="grid grid-cols-3 gap-2" id="mode-grid">
           <!-- 模式 1: 全部混合 -->
-          <button type="button" data-mode="mixed" class="mode-card text-left p-2.5 rounded-2xl border-2 border-sky bg-sky-50/90 shadow-sm transition-all flex flex-col justify-between min-h-[90px]">
+          <button type="button" data-mode="mixed"
+            class="mode-card mode-card-active text-left p-2.5 rounded-2xl border-2 surface-card shadow-sm transition-all flex flex-col justify-between min-h-[88px]">
             <div class="flex items-center justify-between w-full">
               <span class="text-xl sm:text-2xl">🚀</span>
-              <span class="mode-check w-5 h-5 rounded-full bg-sky text-white text-xs flex items-center justify-center font-black">✓</span>
+              <span
+                class="mode-check w-5 h-5 rounded-full bg-amber-400 text-slate-900 text-xs flex items-center justify-center font-black">✓</span>
             </div>
             <div>
-              <div class="font-black text-sm sm:text-base text-slateDark leading-tight">全部混合</div>
-              <div class="text-[11px] font-bold text-slate-500 mt-0.5 leading-tight">加減法綜合練習</div>
+              <div class="font-black text-sm sm:text-base text-main leading-tight">全部混合</div>
+              <div class="text-[11px] font-bold text-muted mt-0.5 leading-tight">加減法綜合練習</div>
             </div>
           </button>
 
           <!-- 模式 2: 10以內（不進退位） -->
-          <button type="button" data-mode="within10" class="mode-card text-left p-2.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-300 shadow-sm transition-all flex flex-col justify-between min-h-[90px]">
+          <button type="button" data-mode="within10"
+            class="mode-card text-left p-2.5 rounded-2xl border-2 surface-card shadow-sm transition-all flex flex-col justify-between min-h-[88px]">
             <div class="flex items-center justify-between w-full">
               <span class="text-xl sm:text-2xl">🌱</span>
-              <span class="mode-check hidden w-5 h-5 rounded-full bg-sky text-white text-xs items-center justify-center font-black">✓</span>
+              <span
+                class="mode-check hidden w-5 h-5 rounded-full bg-amber-400 text-slate-900 text-xs items-center justify-center font-black">✓</span>
             </div>
             <div>
-              <div class="font-black text-sm sm:text-base text-slateDark leading-tight">10 以內</div>
-              <div class="text-[11px] font-bold text-slate-500 mt-0.5 leading-tight">不進位・不退位</div>
+              <div class="font-black text-sm sm:text-base text-main leading-tight">10 以內</div>
+              <div class="text-[11px] font-bold text-muted mt-0.5 leading-tight">不進位・不退位</div>
             </div>
           </button>
 
           <!-- 模式 3: 進退位 -->
-          <button type="button" data-mode="carryBorrow" class="mode-card text-left p-2.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-sky-300 shadow-sm transition-all flex flex-col justify-between min-h-[90px]">
+          <button type="button" data-mode="carryBorrow"
+            class="mode-card text-left p-2.5 rounded-2xl border-2 surface-card shadow-sm transition-all flex flex-col justify-between min-h-[88px]">
             <div class="flex items-center justify-between w-full">
               <span class="text-xl sm:text-2xl">🔥</span>
-              <span class="mode-check hidden w-5 h-5 rounded-full bg-sky text-white text-xs items-center justify-center font-black">✓</span>
+              <span
+                class="mode-check hidden w-5 h-5 rounded-full bg-amber-400 text-slate-900 text-xs items-center justify-center font-black">✓</span>
             </div>
             <div>
-              <div class="font-black text-sm sm:text-base text-slateDark leading-tight">進退位</div>
-              <div class="text-[11px] font-bold text-slate-500 mt-0.5 leading-tight">湊十加法與借位</div>
+              <div class="font-black text-sm sm:text-base text-main leading-tight">進退位</div>
+              <div class="text-[11px] font-bold text-muted mt-0.5 leading-tight">湊十加法與借位</div>
             </div>
           </button>
         </div>
       </div>
 
       <!-- 2. 題目數量選擇器 (10 - 50 題：顯示徽章 + 加減微調 + 滑桿 + 快捷按鈕) -->
-      <div class="my-2 bg-white rounded-3xl border-2 border-slate-200/90 p-3 shadow-sm">
+      <div class="my-2 surface-card rounded-3xl border-2 p-3 shadow-sm">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">2. 選擇題目數量 (10–50題)</span>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-muted">2. 選擇題目數量 (10–50題)</span>
           <!-- 醒目題數顯示徽章 -->
-          <div class="px-3 py-0.5 rounded-full bg-sky-100 border border-sky-200 flex items-baseline gap-1">
-            <span id="count-badge-num" class="font-num font-black text-xl text-sky-700 leading-none">20</span>
-            <span class="text-xs font-black text-sky-700">題</span>
+          <div class="px-3 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/40 flex items-baseline gap-1">
+            <span id="count-badge-num" class="font-num font-black text-xl text-amber-500 leading-none">20</span>
+            <span class="text-xs font-black text-amber-500">題</span>
           </div>
         </div>
 
         <!-- 減1微調鈕 + 滑桿 + 加1微調鈕 -->
         <div class="flex items-center gap-2.5 mb-2.5">
-          <button id="btn-count-dec" type="button" aria-label="減少1題" class="btn-3d key-num w-11 h-11 shrink-0 rounded-2xl bg-slate-50 border-2 border-slate-200 font-num font-black text-2xl text-slateDark flex items-center justify-center">
+          <button id="btn-count-dec" type="button" aria-label="減少1題"
+            class="btn-3d key-num w-11 h-11 shrink-0 rounded-2xl border-2 font-num font-black text-2xl flex items-center justify-center">
             −
           </button>
 
           <div class="flex-1 flex flex-col">
-            <input id="count-slider" type="range" min="10" max="50" step="1" value="20" aria-label="題目數量滑桿" class="kids-slider w-full" />
-            <div class="flex justify-between text-[10px] font-num font-extrabold text-slate-400 px-1 mt-1">
+            <input id="count-slider" type="range" min="10" max="50" step="1" value="20" aria-label="題目數量滑桿"
+              class="kids-slider w-full" />
+            <div class="flex justify-between text-[10px] font-num font-extrabold text-muted px-1 mt-1">
               <span>10</span>
               <span>20</span>
               <span>30</span>
@@ -297,24 +504,31 @@
             </div>
           </div>
 
-          <button id="btn-count-inc" type="button" aria-label="增加1題" class="btn-3d key-num w-11 h-11 shrink-0 rounded-2xl bg-slate-50 border-2 border-slate-200 font-num font-black text-2xl text-slateDark flex items-center justify-center">
+          <button id="btn-count-inc" type="button" aria-label="增加1題"
+            class="btn-3d key-num w-11 h-11 shrink-0 rounded-2xl border-2 font-num font-black text-2xl flex items-center justify-center">
             +
           </button>
         </div>
 
         <!-- 快速選擇按鈕 (10 / 20 / 30 / 40 / 50) -->
         <div class="grid grid-cols-5 gap-1.5" id="quick-count-grid">
-          <button type="button" data-count="10" class="count-pill py-2 rounded-xl font-num font-black text-xs sm:text-sm bg-slate-100 text-slate-600 border border-slate-200 transition-all">10</button>
-          <button type="button" data-count="20" class="count-pill py-2 rounded-xl font-num font-black text-xs sm:text-sm bg-sky text-white border border-sky-500 shadow-sm transition-all">20</button>
-          <button type="button" data-count="30" class="count-pill py-2 rounded-xl font-num font-black text-xs sm:text-sm bg-slate-100 text-slate-600 border border-slate-200 transition-all">30</button>
-          <button type="button" data-count="40" class="count-pill py-2 rounded-xl font-num font-black text-xs sm:text-sm bg-slate-100 text-slate-600 border border-slate-200 transition-all">40</button>
-          <button type="button" data-count="50" class="count-pill py-2 rounded-xl font-num font-black text-xs sm:text-sm bg-slate-100 text-slate-600 border border-slate-200 transition-all">50</button>
+          <button type="button" data-count="10"
+            class="count-pill py-2 rounded-xl font-num font-black text-xs sm:text-sm surface-subtle border transition-all">10</button>
+          <button type="button" data-count="20"
+            class="count-pill py-2 rounded-xl font-num font-black text-xs sm:text-sm bg-amber-400 text-slate-900 border border-amber-500 shadow-sm transition-all">20</button>
+          <button type="button" data-count="30"
+            class="count-pill py-2 rounded-xl font-num font-black text-xs sm:text-sm surface-subtle border transition-all">30</button>
+          <button type="button" data-count="40"
+            class="count-pill py-2 rounded-xl font-num font-black text-xs sm:text-sm surface-subtle border transition-all">40</button>
+          <button type="button" data-count="50"
+            class="count-pill py-2 rounded-xl font-num font-black text-xs sm:text-sm surface-subtle border transition-all">50</button>
         </div>
       </div>
 
       <!-- 底部開始冒險大按鈕 -->
       <div class="pt-1 pb-0.5">
-        <button id="btn-start" type="button" class="btn-3d btn-start w-full min-h-[58px] rounded-2xl bg-sunny hover:bg-yellow-300 text-slateDark font-black text-xl tracking-wide flex items-center justify-center gap-2 border-2 border-amber-400">
+        <button id="btn-start" type="button"
+          class="btn-3d btn-start w-full min-h-[56px] rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-black text-xl tracking-wide flex items-center justify-center gap-2 border-2 border-amber-500">
           <span id="btn-start-text">開始冒險！(20 題)</span>
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -327,37 +541,53 @@
     <section id="screen-practice" class="hidden flex-1 flex flex-col justify-between p-3.5 sm:p-4 h-full">
       <!-- 頂部導覽與進度條 -->
       <header class="flex flex-col gap-2 shrink-0">
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center justify-between gap-1.5">
           <!-- 返回首頁按鈕 -->
-          <button id="btn-home" type="button" aria-label="返回首頁" class="w-11 h-11 rounded-2xl bg-white border-2 border-slate-200 flex items-center justify-center text-slate-600 active:scale-95 transition">
+          <button id="btn-home" type="button" aria-label="返回首頁"
+            class="w-10 h-10 rounded-2xl surface-card border-2 flex items-center justify-center text-muted active:scale-95 transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
             </svg>
           </button>
 
           <!-- 題號進度 & 連勝火焰 -->
-          <div class="flex items-center gap-2">
-            <span id="progress-label" class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-num font-black text-sm">
+          <div class="flex items-center gap-1.5">
+            <span id="progress-label"
+              class="px-2.5 py-1 rounded-full bg-sky-400/20 text-sky-500 font-num font-black text-xs sm:text-sm">
               1 / 20
             </span>
-            <span id="streak-badge" class="px-2.5 py-1 rounded-full bg-orange-100 text-orange-700 font-black text-sm flex items-center gap-1 transition-transform">
+            <span id="streak-badge"
+              class="px-2.5 py-1 rounded-full bg-orange-400/20 text-orange-400 font-black text-xs sm:text-sm flex items-center gap-1 transition-transform">
               <span>連勝</span>
               <span id="streak-count" class="font-num">0</span>
               <span>🔥</span>
             </span>
           </div>
 
-          <!-- 音效開關按鈕 -->
-          <button id="btn-mute" type="button" aria-label="切換音效" class="w-11 h-11 rounded-2xl bg-white border-2 border-slate-200 flex items-center justify-center text-slate-700 active:scale-95 transition">
-            <span id="icon-sound-on" class="text-lg">🔊</span>
-            <span id="icon-sound-off" class="text-lg hidden">🔇</span>
-          </button>
+          <!-- 右側快速切換組：護眼模式 + 音效 -->
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-theme-toggle aria-label="切換護眼深色模式"
+              class="h-10 px-2.5 rounded-2xl surface-card border-2 font-black text-xs flex items-center gap-1 active:scale-95 transition">
+              <span class="theme-icon text-base">🌙</span>
+              <span class="theme-label hidden sm:inline">護眼</span>
+            </button>
+            <button type="button" data-mute-toggle aria-label="切換音效"
+              class="w-10 h-10 rounded-2xl surface-card border-2 flex items-center justify-center active:scale-95 transition">
+              <span class="sound-on-icon text-base">🔊</span>
+              <span class="sound-off-icon text-base hidden">🔇</span>
+            </button>
+          </div>
         </div>
 
         <!-- 視覺化進度條（含移動星星） -->
-        <div class="relative w-full h-3.5 bg-slate-200/80 rounded-full overflow-visible mt-0.5">
-          <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-sky to-mint rounded-full transition-all duration-300" style="width: 5%;"></div>
-          <div id="progress-star" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 text-base transition-all duration-300 drop-shadow-sm" style="left: 5%;">
+        <div class="relative w-full h-3.5 surface-subtle rounded-full overflow-visible mt-0.5">
+          <div id="progress-bar-fill"
+            class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 rounded-full transition-all duration-300"
+            style="width: 5%;"></div>
+          <div id="progress-star"
+            class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 text-base transition-all duration-300 drop-shadow-sm"
+            style="left: 5%;">
             ⭐
           </div>
         </div>
@@ -365,29 +595,32 @@
 
       <!-- 中央題目卡片與十格陣小幫手 -->
       <main class="flex-1 flex flex-col justify-center my-2 min-h-0">
-        <div id="question-card" class="bg-white rounded-3xl border-2 border-slate-200/90 shadow-sm p-3.5 sm:p-4 flex flex-col items-center justify-center relative">
-          
+        <div id="question-card"
+          class="surface-card rounded-3xl border-2 shadow-sm p-3.5 sm:p-4 flex flex-col items-center justify-center relative">
+
           <!-- 鼓勵回饋氣泡 -->
           <div id="feedback-banner" class="min-h-[28px] flex items-center justify-center mb-1">
-            <span id="feedback-text" class="text-xs sm:text-sm font-black text-slate-400">算出答案按綠色確定鍵喔！</span>
+            <span id="feedback-text" class="text-xs sm:text-sm font-black text-muted">算出答案按綠色確定鍵喔！</span>
           </div>
 
           <!-- 超大清晰算式區 -->
-          <div class="flex items-center justify-center gap-2 sm:gap-3 my-1 font-num font-black text-slateDark select-none">
+          <div class="flex items-center justify-center gap-2 sm:gap-3 my-1 font-num font-black text-main select-none">
             <span id="num-a" class="text-5xl sm:text-6xl leading-none">8</span>
             <span id="operator" class="text-4xl sm:text-5xl text-coral leading-none">+</span>
             <span id="num-b" class="text-5xl sm:text-6xl leading-none">7</span>
-            <span class="text-4xl sm:text-5xl text-slate-400 leading-none">=</span>
+            <span class="text-4xl sm:text-5xl text-muted leading-none">=</span>
             <!-- 答案輸入框 -->
-            <div id="answer-box" class="min-w-[82px] sm:min-w-[94px] h-[64px] sm:h-[72px] px-3 rounded-2xl border-4 border-sky bg-sky-50/70 flex items-center justify-center text-5xl sm:text-6xl text-sky-700 transition-colors">
+            <div id="answer-box"
+              class="answer-box-default min-w-[82px] sm:min-w-[94px] h-[64px] sm:h-[72px] px-3 rounded-2xl border-4 flex items-center justify-center text-5xl sm:text-6xl transition-colors">
               <span id="answer-display"></span>
-              <span id="answer-cursor" class="inline-block w-1 h-9 bg-sky rounded-full cursor-blink"></span>
+              <span id="answer-cursor" class="inline-block w-1 h-9 bg-current rounded-full cursor-blink"></span>
             </div>
           </div>
 
           <!-- 數數小幫手切換按鈕 -->
           <div class="mt-2.5 flex items-center justify-center">
-            <button id="btn-toggle-helper" type="button" class="px-3.5 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200/80 text-amber-900 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition active:scale-95">
+            <button id="btn-toggle-helper" type="button"
+              class="px-3.5 py-1.5 rounded-full bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-amber-500 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition active:scale-95">
               <span>🧮</span>
               <span id="helper-btn-label">打開數數小幫手</span>
             </button>
@@ -395,8 +628,8 @@
 
           <!-- 台灣小一「十格陣 (Ten-Frame)」視覺化計數器 -->
           <div id="ten-frame-drawer" class="ten-frame-drawer w-full max-h-0 opacity-0 mt-0">
-            <div class="pt-2.5 border-t border-dashed border-slate-200 flex flex-col items-center">
-              <p id="ten-frame-caption" class="text-xs font-bold text-slate-500 mb-1.5 text-center">
+            <div class="pt-2.5 border-t border-dashed border-slate-500/30 flex flex-col items-center">
+              <p id="ten-frame-caption" class="text-xs font-bold text-muted mb-1.5 text-center">
                 粉紅圓點 + 藍色圓點，一排滿 10 個喔！
               </p>
               <!-- 十格陣容器（1 組或 2 組 2x5 十格陣並排） -->
@@ -411,27 +644,39 @@
       <!-- 底部拇指熱區：自訂 3x4 觸控數字鍵盤 -->
       <footer class="shrink-0 pb-1">
         <div class="grid grid-cols-3 gap-2 sm:gap-2.5" id="keypad">
-          <button type="button" data-key="1" class="btn-3d key-num h-[54px] sm:h-[58px] rounded-2xl bg-white border-2 border-slate-200 font-num font-black text-2xl sm:text-3xl text-slateDark">1</button>
-          <button type="button" data-key="2" class="btn-3d key-num h-[54px] sm:h-[58px] rounded-2xl bg-white border-2 border-slate-200 font-num font-black text-2xl sm:text-3xl text-slateDark">2</button>
-          <button type="button" data-key="3" class="btn-3d key-num h-[54px] sm:h-[58px] rounded-2xl bg-white border-2 border-slate-200 font-num font-black text-2xl sm:text-3xl text-slateDark">3</button>
+          <button type="button" data-key="1"
+            class="btn-3d key-num h-[54px] sm:h-[58px] rounded-2xl border-2 font-num font-black text-2xl sm:text-3xl">1</button>
+          <button type="button" data-key="2"
+            class="btn-3d key-num h-[54px] sm:h-[58px] rounded-2xl border-2 font-num font-black text-2xl sm:text-3xl">2</button>
+          <button type="button" data-key="3"
+            class="btn-3d key-num h-[54px] sm:h-[58px] rounded-2xl border-2 font-num font-black text-2xl sm:text-3xl">3</button>
 
-          <button type="button" data-key="4" class="btn-3d key-num h-[54px] sm:h-[58px] rounded-2xl bg-white border-2 border-slate-200 font-num font-black text-2xl sm:text-3xl text-slateDark">4</button>
-          <button type="button" data-key="5" class="btn-3d key-num h-[54px] sm:h-[58px] rounded-2xl bg-white border-2 border-slate-200 font-num font-black text-2xl sm:text-3xl text-slateDark">5</button>
-          <button type="button" data-key="6" class="btn-3d key-num h-[54px] sm:h-[58px] rounded-2xl bg-white border-2 border-slate-200 font-num font-black text-2xl sm:text-3xl text-slateDark">6</button>
+          <button type="button" data-key="4"
+            class="btn-3d key-num h-[54px] sm:h-[58px] rounded-2xl border-2 font-num font-black text-2xl sm:text-3xl">4</button>
+          <button type="button" data-key="5"
+            class="btn-3d key-num h-[54px] sm:h-[58px] rounded-2xl border-2 font-num font-black text-2xl sm:text-3xl">5</button>
+          <button type="button" data-key="6"
+            class="btn-3d key-num h-[54px] sm:h-[58px] rounded-2xl border-2 font-num font-black text-2xl sm:text-3xl">6</button>
 
-          <button type="button" data-key="7" class="btn-3d key-num h-[54px] sm:h-[58px] rounded-2xl bg-white border-2 border-slate-200 font-num font-black text-2xl sm:text-3xl text-slateDark">7</button>
-          <button type="button" data-key="8" class="btn-3d key-num h-[54px] sm:h-[58px] rounded-2xl bg-white border-2 border-slate-200 font-num font-black text-2xl sm:text-3xl text-slateDark">8</button>
-          <button type="button" data-key="9" class="btn-3d key-num h-[54px] sm:h-[58px] rounded-2xl bg-white border-2 border-slate-200 font-num font-black text-2xl sm:text-3xl text-slateDark">9</button>
+          <button type="button" data-key="7"
+            class="btn-3d key-num h-[54px] sm:h-[58px] rounded-2xl border-2 font-num font-black text-2xl sm:text-3xl">7</button>
+          <button type="button" data-key="8"
+            class="btn-3d key-num h-[54px] sm:h-[58px] rounded-2xl border-2 font-num font-black text-2xl sm:text-3xl">8</button>
+          <button type="button" data-key="9"
+            class="btn-3d key-num h-[54px] sm:h-[58px] rounded-2xl border-2 font-num font-black text-2xl sm:text-3xl">9</button>
 
           <!-- 清除鍵 -->
-          <button type="button" data-key="clear" class="btn-3d key-clear h-[54px] sm:h-[58px] rounded-2xl bg-rose-100 border-2 border-rose-200 font-black text-lg sm:text-xl text-rose-700 flex items-center justify-center gap-1">
+          <button type="button" data-key="clear"
+            class="btn-3d key-clear h-[54px] sm:h-[58px] rounded-2xl bg-rose-100 border-2 border-rose-200 font-black text-lg sm:text-xl text-rose-700 flex items-center justify-center gap-1">
             <span>⌫</span>
             <span>清除</span>
           </button>
           <!-- 數字 0 -->
-          <button type="button" data-key="0" class="btn-3d key-num h-[54px] sm:h-[58px] rounded-2xl bg-white border-2 border-slate-200 font-num font-black text-2xl sm:text-3xl text-slateDark">0</button>
+          <button type="button" data-key="0"
+            class="btn-3d key-num h-[54px] sm:h-[58px] rounded-2xl border-2 font-num font-black text-2xl sm:text-3xl">0</button>
           <!-- 確定送出鍵 -->
-          <button type="button" data-key="submit" class="btn-3d key-submit h-[54px] sm:h-[58px] rounded-2xl bg-mint border-2 border-emerald-500 font-black text-xl sm:text-2xl text-white flex items-center justify-center gap-1">
+          <button type="button" data-key="submit"
+            class="btn-3d key-submit h-[54px] sm:h-[58px] rounded-2xl bg-emerald-500 border-2 border-emerald-600 font-black text-xl sm:text-2xl text-white flex items-center justify-center gap-1">
             <span>✓</span>
             <span>確定</span>
           </button>
@@ -444,6 +689,15 @@
       <!-- 慶祝彩帶 Canvas -->
       <canvas id="confetti-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
 
+      <!-- 頂部護眼切換列 -->
+      <div class="relative z-20 flex justify-end">
+        <button type="button" data-theme-toggle aria-label="切換護眼深色模式"
+          class="h-10 px-3 rounded-2xl surface-card border-2 font-black text-xs flex items-center gap-1.5 active:scale-95 transition">
+          <span class="theme-icon text-base">🌙</span>
+          <span class="theme-label">護眼</span>
+        </button>
+      </div>
+
       <div class="relative z-20 flex-1 flex flex-col items-center justify-center text-center">
         <!-- 星星獎勵展示 -->
         <div id="stars-display" class="flex items-center justify-center gap-3 mb-3">
@@ -453,43 +707,47 @@
         </div>
 
         <!-- 鼓勵稱號徽章 -->
-        <div id="result-badge" class="inline-block px-4 py-1.5 rounded-full bg-yellow-100 border-2 border-sunny text-amber-900 font-black text-sm mb-2">
+        <div id="result-badge"
+          class="inline-block px-4 py-1.5 rounded-full bg-amber-400/20 border-2 border-amber-400 text-amber-500 font-black text-sm mb-2">
           👑 超級數學小博士
         </div>
 
-        <h2 class="text-3xl font-black text-slateDark mb-1">挑戰完成！</h2>
-        <p id="result-subtitle" class="text-sm font-bold text-slate-500 mb-5">
+        <h2 class="text-3xl font-black text-main mb-1">挑戰完成！</h2>
+        <p id="result-subtitle" class="text-sm font-bold text-muted mb-5">
           你真是太棒了，繼續保持喔！
         </p>
 
         <!-- 成績數據卡片 -->
-        <div class="w-full bg-white rounded-3xl border-2 border-slate-200 p-4 shadow-sm grid grid-cols-3 gap-2">
-          <div class="p-2 rounded-2xl bg-sky-50">
-            <div class="text-xs font-extrabold text-sky-700">一次答對</div>
-            <div id="stat-correct" class="font-num text-xl sm:text-2xl font-black text-slateDark mt-0.5">20 / 20</div>
+        <div class="w-full surface-card rounded-3xl border-2 p-4 shadow-sm grid grid-cols-3 gap-2">
+          <div class="p-2 rounded-2xl bg-sky-400/15">
+            <div class="text-xs font-extrabold text-sky-400">一次答對</div>
+            <div id="stat-correct" class="font-num text-xl sm:text-2xl font-black text-main mt-0.5">20 / 20</div>
           </div>
-          <div class="p-2 rounded-2xl bg-emerald-50">
-            <div class="text-xs font-extrabold text-emerald-700">正確率</div>
-            <div id="stat-accuracy" class="font-num text-xl sm:text-2xl font-black text-emerald-600 mt-0.5">100%</div>
+          <div class="p-2 rounded-2xl bg-emerald-400/15">
+            <div class="text-xs font-extrabold text-emerald-400">正確率</div>
+            <div id="stat-accuracy" class="font-num text-xl sm:text-2xl font-black text-emerald-400 mt-0.5">100%</div>
           </div>
-          <div class="p-2 rounded-2xl bg-amber-50">
-            <div class="text-xs font-extrabold text-amber-700">花費時間</div>
-            <div id="stat-time" class="font-num text-xl sm:text-2xl font-black text-amber-600 mt-0.5">32秒</div>
+          <div class="p-2 rounded-2xl bg-amber-400/15">
+            <div class="text-xs font-extrabold text-amber-400">花費時間</div>
+            <div id="stat-time" class="font-num text-xl sm:text-2xl font-black text-amber-400 mt-0.5">32秒</div>
           </div>
         </div>
       </div>
 
       <!-- 底部操作按鈕 -->
       <div class="relative z-20 flex flex-col gap-2 pb-1">
-        <button id="btn-retry-wrong" type="button" class="hidden btn-3d key-clear w-full min-h-[54px] rounded-2xl bg-rose-100 hover:bg-rose-200/80 border-2 border-rose-300 font-black text-lg text-rose-800 flex items-center justify-center gap-2">
+        <button id="btn-retry-wrong" type="button"
+          class="hidden btn-3d key-clear w-full min-h-[54px] rounded-2xl bg-rose-100 border-2 border-rose-300 font-black text-lg text-rose-800 flex items-center justify-center gap-2">
           <span>🎯</span>
           <span id="btn-retry-wrong-text">錯題重練（3 題）</span>
         </button>
-        <button id="btn-play-again" type="button" class="btn-3d btn-start w-full min-h-[56px] rounded-2xl bg-sunny hover:bg-yellow-300 border-2 border-amber-400 font-black text-xl text-slateDark flex items-center justify-center gap-2">
+        <button id="btn-play-again" type="button"
+          class="btn-3d btn-start w-full min-h-[56px] rounded-2xl bg-amber-400 hover:bg-amber-300 border-2 border-amber-500 font-black text-xl text-slate-900 flex items-center justify-center gap-2">
           <span>🔄</span>
           <span>再玩一次</span>
         </button>
-        <button id="btn-change-mode" type="button" class="btn-3d key-num w-full min-h-[50px] rounded-2xl bg-white border-2 border-slate-200 font-black text-base text-slate-600 flex items-center justify-center gap-2">
+        <button id="btn-change-mode" type="button"
+          class="btn-3d key-num w-full min-h-[50px] rounded-2xl border-2 font-black text-base text-muted flex items-center justify-center gap-2">
           <span>🏠</span>
           <span>回首頁調整設定</span>
         </button>
@@ -498,6 +756,71 @@
   </div>
 
   <script>
+    /**
+     * ============================================================================
+     * 0. 護眼深色模式控制器 (偵測系統偏好 + localStorage 持久化 + 狀態列同步)
+     * ============================================================================
+     */
+    const THEME_STORAGE_KEY = 'math_adventure_theme';
+    let currentTheme = 'light';
+
+    function applyTheme(theme, save = true) {
+      currentTheme = theme === 'dark' ? 'dark' : 'light';
+      const rootEl = document.documentElement;
+      const metaTheme = document.getElementById('meta-theme-color');
+
+      if (currentTheme === 'dark') {
+        rootEl.setAttribute('data-theme', 'dark');
+        if (metaTheme) metaTheme.setAttribute('content', '#16181F');
+      } else {
+        rootEl.removeAttribute('data-theme');
+        if (metaTheme) metaTheme.setAttribute('content', '#FFFDF9');
+      }
+
+      // 同步所有頁面的主題切換按鈕圖示與文字
+      document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+        const iconEl = btn.querySelector('.theme-icon');
+        const labelEl = btn.querySelector('.theme-label');
+        if (currentTheme === 'dark') {
+          if (iconEl) iconEl.textContent = '☀️';
+          if (labelEl) labelEl.textContent = '日間';
+        } else {
+          if (iconEl) iconEl.textContent = '🌙';
+          if (labelEl) labelEl.textContent = '護眼';
+        }
+      });
+
+      // 重新繪製滑桿軌道顏色以符合目前主題
+      if (typeof updateSliderTrackColor === 'function' && typeof state !== 'undefined') {
+        updateSliderTrackColor(state.totalCount);
+      }
+
+      if (save) {
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, currentTheme);
+        } catch (err) {
+          // 忽略私密瀏覽模式下的 storage 限制
+        }
+      }
+    }
+
+    function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem(THEME_STORAGE_KEY);
+      } catch (err) {
+        saved = null;
+      }
+
+      if (saved === 'dark' || saved === 'light') {
+        applyTheme(saved, false);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        applyTheme('dark', false);
+      } else {
+        applyTheme('light', false);
+      }
+    }
+
     /**
      * ============================================================================
      * 1. 純 Web Audio API 音效引擎（無外部音檔依賴，完整 try/catch 保護）
@@ -706,9 +1029,8 @@
       btnStart: document.getElementById('btn-start'),
       btnStartText: document.getElementById('btn-start-text'),
       btnHome: document.getElementById('btn-home'),
-      btnMute: document.getElementById('btn-mute'),
-      iconSoundOn: document.getElementById('icon-sound-on'),
-      iconSoundOff: document.getElementById('icon-sound-off'),
+      themeToggles: document.querySelectorAll('[data-theme-toggle]'),
+      muteToggles: document.querySelectorAll('[data-mute-toggle]'),
       progressLabel: document.getElementById('progress-label'),
       progressBarFill: document.getElementById('progress-bar-fill'),
       progressStar: document.getElementById('progress-star'),
@@ -745,11 +1067,38 @@
       screens[name].classList.remove('hidden');
     }
 
+    // 綁定所有護眼模式切換按鈕
+    dom.themeToggles.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sound.playTap();
+        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme, true);
+      });
+    });
+
+    // 綁定所有音效開關按鈕
+    dom.muteToggles.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isMuted = sound.toggleMute();
+        document.querySelectorAll('.sound-on-icon').forEach((el) => el.classList.toggle('hidden', isMuted));
+        document.querySelectorAll('.sound-off-icon').forEach((el) => el.classList.toggle('hidden', !isMuted));
+        if (!isMuted) sound.playTap();
+      });
+    });
+
     /**
      * ============================================================================
      * 4. 首頁模式與題數選擇互動 (10 - 50 題同步控制器)
      * ============================================================================
      */
+    function updateSliderTrackColor(val) {
+      if (!dom.countSlider) return;
+      const pct = ((val - 10) / 40) * 100;
+      const activeColor = currentTheme === 'dark' ? '#FBBF24' : '#38BDF8';
+      const trackColor = currentTheme === 'dark' ? '#2D313F' : '#E5DEC9';
+      dom.countSlider.style.background = `linear-gradient(to right, ${activeColor} 0%, ${activeColor} ${pct}%, ${trackColor} ${pct}%, ${trackColor} 100%)`;
+    }
+
     function setQuestionCount(newCount, playAudio = true) {
       const clamped = Math.min(50, Math.max(10, parseInt(newCount, 10) || 20));
       if (playAudio && clamped !== state.totalCount) {
@@ -762,21 +1111,20 @@
       dom.countSlider.value = clamped;
       dom.btnStartText.textContent = `開始冒險！(${clamped} 題)`;
 
-      // 更新滑桿軌道漸層進度色
-      const pct = ((clamped - 10) / 40) * 100;
-      dom.countSlider.style.background = `linear-gradient(to right, #38BDF8 0%, #38BDF8 ${pct}%, #E2E8F0 ${pct}%, #E2E8F0 100%)`;
+      updateSliderTrackColor(clamped);
 
       dom.countPills.forEach((p) => {
         const pillVal = parseInt(p.dataset.count, 10);
         if (pillVal === clamped) {
-          p.className = 'count-pill py-2 rounded-xl font-num font-black text-xs sm:text-sm bg-sky text-white border border-sky-500 shadow-sm transition-all';
+          p.className = 'count-pill py-2 rounded-xl font-num font-black text-xs sm:text-sm bg-amber-400 text-slate-900 border border-amber-500 shadow-sm transition-all';
         } else {
-          p.className = 'count-pill py-2 rounded-xl font-num font-black text-xs sm:text-sm bg-slate-100 text-slate-600 border border-slate-200 transition-all';
+          p.className = 'count-pill py-2 rounded-xl font-num font-black text-xs sm:text-sm surface-subtle border text-muted transition-all';
         }
       });
     }
 
-    // 初始化預設 20 題的滑桿漸層與按鈕狀態
+    // 初始化主題與預設 20 題狀態
+    initTheme();
     setQuestionCount(20, false);
 
     dom.countSlider.addEventListener('input', (e) => {
@@ -804,13 +1152,11 @@
         dom.modeCards.forEach((c) => {
           const check = c.querySelector('.mode-check');
           if (c.dataset.mode === state.mode) {
-            c.classList.remove('border-slate-200', 'bg-white');
-            c.classList.add('border-sky', 'bg-sky-50/90');
+            c.classList.add('mode-card-active');
             check.classList.remove('hidden');
             check.classList.add('flex');
           } else {
-            c.classList.add('border-slate-200', 'bg-white');
-            c.classList.remove('border-sky', 'bg-sky-50/90');
+            c.classList.remove('mode-card-active');
             check.classList.add('hidden');
             check.classList.remove('flex');
           }
@@ -834,13 +1180,6 @@
       sound.playTap();
       stopConfetti();
       showScreen('start');
-    });
-
-    dom.btnMute.addEventListener('click', () => {
-      const isMuted = sound.toggleMute();
-      dom.iconSoundOn.classList.toggle('hidden', isMuted);
-      dom.iconSoundOff.classList.toggle('hidden', !isMuted);
-      if (!isMuted) sound.playTap();
     });
 
     /**
@@ -887,13 +1226,13 @@
       dom.numB.textContent = q.b;
 
       // 重設答案框樣式
-      dom.answerBox.className = 'min-w-[82px] sm:min-w-[94px] h-[64px] sm:h-[72px] px-3 rounded-2xl border-4 border-sky bg-sky-50/70 flex items-center justify-center text-5xl sm:text-6xl text-sky-700 transition-colors';
+      dom.answerBox.className = 'answer-box-default min-w-[82px] sm:min-w-[94px] h-[64px] sm:h-[72px] px-3 rounded-2xl border-4 flex items-center justify-center text-5xl sm:text-6xl transition-colors';
       dom.answerDisplay.textContent = '';
       dom.answerCursor.classList.remove('hidden');
 
       // 提示文字
       dom.feedbackText.textContent = '算出答案按綠色確定鍵喔！';
-      dom.feedbackText.className = 'text-xs sm:text-sm font-black text-slate-400';
+      dom.feedbackText.className = 'text-xs sm:text-sm font-black text-muted';
 
       // 更新十格陣內容
       renderTenFrames(q);
@@ -931,19 +1270,19 @@
       const frameCount = totalNeed > 10 ? 2 : 1;
 
       if (q.op === '+') {
-        dom.tenFrameCaption.innerHTML = `<span class="text-rose-500 font-black">${q.a} 個粉紅</span> + <span class="text-sky-600 font-black">${q.b} 個藍色</span>，一排滿 10 個喔！`;
+        dom.tenFrameCaption.innerHTML = `<span class="text-rose-400 font-black">${q.a} 個粉紅</span> + <span class="text-sky-400 font-black">${q.b} 個藍色</span>，一排滿 10 個喔！`;
       } else {
-        dom.tenFrameCaption.innerHTML = `原本 <span class="text-rose-500 font-black">${q.a} 個</span>，拿走 <span class="text-slate-600 font-black">${q.b} 個</span>，還剩幾個呢？`;
+        dom.tenFrameCaption.innerHTML = `原本 <span class="text-rose-400 font-black">${q.a} 個</span>，拿走 <span class="text-amber-400 font-black">${q.b} 個</span>，還剩幾個呢？`;
       }
 
       for (let f = 0; f < frameCount; f++) {
         const grid = document.createElement('div');
-        grid.className = 'grid grid-cols-5 gap-1 p-1.5 bg-slate-100 rounded-xl border-2 border-slate-300';
+        grid.className = 'ten-frame-grid grid grid-cols-5 gap-1 p-1.5 rounded-xl border-2';
 
         for (let slot = 0; slot < 10; slot++) {
           const globalIdx = f * 10 + slot;
           const cell = document.createElement('div');
-          cell.className = 'w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center relative';
+          cell.className = 'ten-frame-cell w-6 h-6 sm:w-7 sm:h-7 rounded-lg border flex items-center justify-center relative';
 
           if (q.op === '+') {
             if (globalIdx < q.a) {
@@ -960,13 +1299,13 @@
               const isRemoved = globalIdx >= q.a - q.b;
               const dot = document.createElement('span');
               dot.className = isRemoved
-                ? 'w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-rose-200 border border-dashed border-rose-400'
+                ? 'w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-rose-400/25 border border-dashed border-rose-400'
                 : 'w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-coral shadow-inner';
               cell.appendChild(dot);
 
               if (isRemoved) {
                 const slash = document.createElement('span');
-                slash.className = 'absolute inset-0 flex items-center justify-center text-slate-600 font-black text-sm leading-none';
+                slash.className = 'absolute inset-0 flex items-center justify-center text-amber-400 font-black text-sm leading-none';
                 slash.textContent = '✕';
                 cell.appendChild(slash);
               }
@@ -1030,7 +1369,7 @@
         void dom.answerBox.offsetWidth;
         dom.answerBox.classList.add('animate-wiggle');
         dom.feedbackText.textContent = '請先按數字鍵輸入答案喔！👆';
-        dom.feedbackText.className = 'text-xs sm:text-sm font-black text-amber-600';
+        dom.feedbackText.className = 'text-xs sm:text-sm font-black text-amber-500';
         return;
       }
 
@@ -1049,11 +1388,11 @@
         updateStreakUI(true);
 
         dom.answerCursor.classList.add('hidden');
-        dom.answerBox.className = 'min-w-[82px] sm:min-w-[94px] h-[64px] sm:h-[72px] px-3 rounded-2xl border-4 border-mint bg-emerald-50 flex items-center justify-center text-5xl sm:text-6xl text-emerald-600 animate-pop';
-        
+        dom.answerBox.className = 'min-w-[82px] sm:min-w-[94px] h-[64px] sm:h-[72px] px-3 rounded-2xl border-4 border-emerald-400 bg-emerald-400/20 flex items-center justify-center text-5xl sm:text-6xl text-emerald-400 animate-pop';
+
         const praise = praiseMessages[Math.floor(Math.random() * praiseMessages.length)];
         dom.feedbackText.textContent = praise;
-        dom.feedbackText.className = 'text-sm sm:text-base font-black text-emerald-600';
+        dom.feedbackText.className = 'text-sm sm:text-base font-black text-emerald-400';
 
         const donePercent = Math.round(((state.currentIndex + 1) / state.questions.length) * 100);
         dom.progressBarFill.style.width = `${donePercent}%`;
@@ -1076,9 +1415,9 @@
 
         dom.answerBox.classList.remove('animate-wiggle');
         void dom.answerBox.offsetWidth;
-        dom.answerBox.className = 'min-w-[82px] sm:min-w-[94px] h-[64px] sm:h-[72px] px-3 rounded-2xl border-4 border-amber-400 bg-amber-50 flex items-center justify-center text-5xl sm:text-6xl text-amber-700 animate-wiggle';
+        dom.answerBox.className = 'min-w-[82px] sm:min-w-[94px] h-[64px] sm:h-[72px] px-3 rounded-2xl border-4 border-amber-400 bg-amber-400/20 flex items-center justify-center text-5xl sm:text-6xl text-amber-400 animate-wiggle';
         dom.feedbackText.textContent = '再算算看喔，小幫手來幫你！💡';
-        dom.feedbackText.className = 'text-xs sm:text-sm font-black text-amber-600';
+        dom.feedbackText.className = 'text-xs sm:text-sm font-black text-amber-500';
 
         if (!state.helperOpen) {
           setHelperOpen(true);
@@ -1088,7 +1427,7 @@
           if (!state.isTransitioning) {
             state.currentInput = '';
             updateAnswerBoxDisplay();
-            dom.answerBox.className = 'min-w-[82px] sm:min-w-[94px] h-[64px] sm:h-[72px] px-3 rounded-2xl border-4 border-sky bg-sky-50/70 flex items-center justify-center text-5xl sm:text-6xl text-sky-700 transition-colors';
+            dom.answerBox.className = 'answer-box-default min-w-[82px] sm:min-w-[94px] h-[64px] sm:h-[72px] px-3 rounded-2xl border-4 flex items-center justify-center text-5xl sm:text-6xl transition-colors';
           }
         }, 480);
       }
@@ -1181,7 +1520,7 @@
         const star = document.createElement('span');
         const earned = i < starCount;
         star.textContent = earned ? '⭐' : '☆';
-        star.className = `${i === 1 ? 'text-6xl -mt-4' : 'text-5xl'} ${earned ? 'drop-shadow animate-pop' : 'text-slate-300'}`;
+        star.className = `${i === 1 ? 'text-6xl -mt-4' : 'text-5xl'} ${earned ? 'drop-shadow animate-pop' : 'text-muted opacity-40'}`;
         dom.starsDisplay.appendChild(star);
       }
 
@@ -1278,4 +1617,5 @@
     }
   </script>
 </body>
+
 </html>
