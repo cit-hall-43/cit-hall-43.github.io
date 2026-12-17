@@ -2,100 +2,1922 @@
 <html lang="zh-TW">
 
 <head>
-    <meta charset="UTF-8">
-    <title>國小英語拼字遊戲</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>國小英語拼字遊戲｜拼字小冒險</title>
+
+    <!-- Google Fonts: Fredoka, Nunito & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700&family=Nunito:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
     <style>
+        /* ============================================
+       Design Tokens: Light Mode & Cozy Dark Mode
+       ============================================ */
+        :root {
+            /* Light Mode: Soft Sky-Cream Storybook */
+            --bg-base: #EEF6FF;
+            --bg-pattern: rgba(99, 102, 241, 0.08);
+            --bg-pattern-2: rgba(59, 130, 246, 0.06);
+            --surface-card: #FFFFFF;
+            --surface-elevated: #F8FAFC;
+            --surface-tile: #F1F5F9;
+            --border-subtle: #E2E8F0;
+            --border-strong: #CBD5E1;
+
+            --text-primary: #1E293B;
+            --text-secondary: #475569;
+            --text-muted: #64748B;
+
+            --accent-primary: #4F46E5;
+            --accent-primary-dark: #3730A3;
+            --accent-secondary: #3B82F6;
+            --accent-secondary-dark: #1D4ED8;
+            --accent-soft: #EEF2FF;
+
+            --gold: #F59E0B;
+            --gold-dark: #B45309;
+            --gold-soft: #FEF3C7;
+
+            --mint: #10B981;
+            --mint-dark: #047857;
+            --mint-soft: #ECFDF5;
+            --mint-border: #6EE7B7;
+
+            --coral: #EF4444;
+            --coral-dark: #B91C1C;
+            --coral-soft: #FEF2F2;
+            --coral-border: #FCA5A5;
+
+            --shadow-card: 0 18px 40px -12px rgba(59, 130, 246, 0.16), 0 4px 12px -2px rgba(30, 41, 59, 0.05);
+            --shadow-nav: 0 4px 20px -4px rgba(30, 41, 59, 0.06);
+            --focus-ring: 0 0 0 4px rgba(79, 70, 229, 0.28);
+
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-pill: 999px;
+
+            --font-display: 'Fredoka', 'Nunito', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+            --font-body: 'Nunito', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+        }
+
+        [data-theme="dark"] {
+            /* Dark Mode: Cozy Twilight Slate */
+            --bg-base: #0F172A;
+            --bg-pattern: rgba(148, 163, 184, 0.12);
+            --bg-pattern-2: rgba(129, 140, 248, 0.12);
+            --surface-card: #1E293B;
+            --surface-elevated: #273549;
+            --surface-tile: #273549;
+            --border-subtle: #334155;
+            --border-strong: #475569;
+
+            --text-primary: #F1F5F9;
+            --text-secondary: #CBD5E1;
+            --text-muted: #94A3B8;
+
+            --accent-primary: #818CF8;
+            --accent-primary-dark: #4F46E5;
+            --accent-secondary: #60A5FA;
+            --accent-secondary-dark: #2563EB;
+            --accent-soft: rgba(129, 140, 248, 0.16);
+
+            --gold: #FBBF24;
+            --gold-dark: #D97706;
+            --gold-soft: rgba(251, 191, 36, 0.16);
+
+            --mint: #34D399;
+            --mint-dark: #059669;
+            --mint-soft: rgba(52, 211, 153, 0.14);
+            --mint-border: rgba(52, 211, 153, 0.45);
+
+            --coral: #FB7185;
+            --coral-dark: #E11D48;
+            --coral-soft: rgba(251, 113, 133, 0.14);
+            --coral-border: rgba(251, 113, 133, 0.45);
+
+            --shadow-card: 0 20px 50px -12px rgba(2, 6, 23, 0.55), 0 0 0 1px rgba(148, 163, 184, 0.08);
+            --shadow-nav: 0 4px 20px -4px rgba(2, 6, 23, 0.5);
+            --focus-ring: 0 0 0 4px rgba(129, 140, 248, 0.35);
+        }
+
+        /* ============================================
+       Base & Reset
+       ============================================ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            background-color: #add8e6;
-            /* 淡藍色背景 */
-            margin: 50px;
+            margin: 0;
+            min-height: 100vh;
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            background-color: var(--bg-base);
+            background-image:
+                radial-gradient(var(--bg-pattern) 2px, transparent 2px),
+                radial-gradient(var(--bg-pattern-2) 1.5px, transparent 1.5px);
+            background-size: 40px 40px, 28px 28px;
+            background-position: 0 0, 14px 14px;
+            transition: background-color 0.35s ease, color 0.35s ease;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
         }
 
-        #game {
-            display: none;
+        /* Subtle dark-mode twinkling stars overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            background-image:
+                radial-gradient(2px 2px at 12% 18%, rgba(251, 191, 36, 0.7), transparent),
+                radial-gradient(1.5px 1.5px at 82% 24%, rgba(241, 245, 249, 0.75), transparent),
+                radial-gradient(2px 2px at 26% 72%, rgba(129, 140, 248, 0.65), transparent),
+                radial-gradient(1.5px 1.5px at 74% 80%, rgba(251, 191, 36, 0.55), transparent),
+                radial-gradient(1.5px 1.5px at 52% 12%, rgba(96, 165, 250, 0.6), transparent),
+                radial-gradient(2px 2px at 90% 60%, rgba(241, 245, 249, 0.5), transparent);
+            z-index: 0;
         }
 
-        #result {
-            font-size: 24px;
-            font-weight: bold;
-            margin-top: 20px;
+        [data-theme="dark"] body::before {
+            opacity: 1;
+            animation: twinkle 5s ease-in-out infinite alternate;
         }
 
-        /* 當分數滿分時，加入動畫：字形變大且變色 */
-        #result.win {
-            animation: winAnimation 2s infinite;
-        }
-
-        @keyframes winAnimation {
+        @keyframes twinkle {
             0% {
-                font-size: 24px;
-                color: black;
-            }
-
-            50% {
-                font-size: 36px;
-                color: red;
+                opacity: 0.55;
             }
 
             100% {
-                font-size: 24px;
-                color: black;
+                opacity: 1;
             }
         }
 
-        button {
-            padding: 10px 20px;
-            font-size: 16px;
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
 
-        input[type="text"] {
-            padding: 5px;
-            font-size: 16px;
+        button,
+        input,
+        textarea {
+            font-family: inherit;
+        }
+
+        /* ============================================
+       Top Navigation Bar
+       ============================================ */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 20px;
+            background: color-mix(in srgb, var(--surface-card) 88%, transparent);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-nav);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            border: none;
+            background: none;
+            padding: 0;
+            text-align: left;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: linear-gradient(145deg, var(--accent-primary), var(--accent-secondary));
+            box-shadow: 0 3px 0 var(--accent-primary-dark);
+        }
+
+        .brand-title {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(1rem, 3.2vw, 1.25rem);
+            line-height: 1.15;
+            letter-spacing: 0.01em;
+        }
+
+        .brand-sub {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 0.02em;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 40px;
+            min-width: 40px;
+            padding: 0 12px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border-subtle);
+            border-bottom: 3px solid var(--border-strong);
+            background: var(--surface-elevated);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            background: var(--accent-soft);
+            border-color: var(--accent-primary);
+        }
+
+        .icon-btn:active {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+        }
+
+        .icon-btn-label {
+            display: inline;
+        }
+
+        @media (max-width: 480px) {
+            .topbar {
+                padding: 10px 12px;
+            }
+
+            .brand-sub {
+                display: none;
+            }
+
+            .icon-btn-label {
+                display: none;
+            }
+
+            .icon-btn {
+                padding: 0 10px;
+            }
+        }
+
+        /* Animated Sun / Moon Pill Toggle */
+        .theme-toggle {
+            position: relative;
+            width: 66px;
+            height: 36px;
+            padding: 3px;
+            border-radius: var(--radius-pill);
+            border: 2px solid var(--border-subtle);
+            background: #DBEAFE;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        [data-theme="dark"] .theme-toggle {
+            background: #0F172A;
+            border-color: #475569;
+        }
+
+        .theme-toggle:focus-visible,
+        .icon-btn:focus-visible,
+        .btn:focus-visible,
+        .pill-option:focus-visible {
+            outline: none;
+            box-shadow: var(--focus-ring);
+        }
+
+        .theme-toggle .toggle-icon {
+            width: 24px;
+            height: 24px;
+            display: grid;
+            place-items: center;
+            font-size: 0.9rem;
+            z-index: 1;
+            user-select: none;
+        }
+
+        .theme-toggle .toggle-thumb {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease;
+        }
+
+        [data-theme="dark"] .theme-toggle .toggle-thumb {
+            transform: translateX(30px);
+            background: #334155;
+        }
+
+        /* ============================================
+       Main Layout & Cards
+       ============================================ */
+        .main-container {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 20px 16px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            width: 100%;
+            background: var(--surface-card);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-card);
+            padding: clamp(20px, 5vw, 36px);
+            transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================
+       Tactile 3D Toy-Keycap Buttons
+       ============================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 48px;
+            padding: 10px 24px;
+            border-radius: var(--radius-lg);
+            border: none;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.08s ease, filter 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn-primary {
+            background: linear-gradient(180deg, var(--accent-secondary) 0%, var(--accent-primary) 100%);
+            color: #FFFFFF;
+            border-bottom: 4px solid var(--accent-primary-dark);
+            box-shadow: 0 8px 18px -6px rgba(79, 70, 229, 0.45);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            filter: brightness(1.06);
+        }
+
+        .btn-primary:active:not(:disabled) {
+            transform: translateY(3px);
+            border-bottom-width: 1px;
+        }
+
+        .btn-lg {
+            min-height: 58px;
+            padding: 14px 36px;
+            font-size: 1.25rem;
+            border-radius: 22px;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .btn-success {
+            background: linear-gradient(180deg, #34D399 0%, var(--mint) 100%);
+            color: #064E3B;
+            border-bottom: 4px solid var(--mint-dark);
+        }
+
+        [data-theme="dark"] .btn-success {
+            color: #022C22;
+        }
+
+        .btn-success:active:not(:disabled) {
+            transform: translateY(3px);
+            border-bottom-width: 1px;
+        }
+
+        .btn-gold {
+            background: var(--gold-soft);
+            color: var(--gold-dark);
+            border: 2px solid color-mix(in srgb, var(--gold) 50%, transparent);
+            border-bottom: 4px solid var(--gold);
+        }
+
+        [data-theme="dark"] .btn-gold {
+            color: var(--gold);
+        }
+
+        .btn-gold:hover:not(:disabled) {
+            filter: brightness(1.03);
+        }
+
+        .btn-gold:active:not(:disabled) {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+
+        .btn-secondary {
+            background: var(--surface-elevated);
+            color: var(--text-primary);
+            border: 2px solid var(--border-subtle);
+            border-bottom: 4px solid var(--border-strong);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .btn-secondary:active:not(:disabled) {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-muted);
+            min-height: 44px;
+            padding: 8px 16px;
+            font-size: 0.95rem;
+        }
+
+        .btn-ghost:hover:not(:disabled) {
+            background: var(--surface-tile);
+            color: var(--text-primary);
+        }
+
+        .btn-audio {
+            min-height: 42px;
+            padding: 6px 16px;
+            font-size: 0.95rem;
+            border-radius: var(--radius-pill);
+            background: var(--accent-soft);
+            color: var(--accent-primary);
+            border: 2px solid color-mix(in srgb, var(--accent-primary) 25%, transparent);
+            border-bottom: 3px solid color-mix(in srgb, var(--accent-primary) 45%, transparent);
+        }
+
+        .btn-audio:active:not(:disabled) {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+        }
+
+        /* ============================================
+       Screen 1: Start / Welcome
+       ============================================ */
+        .welcome-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .mascot-wrap {
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 12px;
+            animation: floatGentle 3.2s ease-in-out infinite;
+        }
+
+        @keyframes floatGentle {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .mascot-wrap.cheer {
+            animation: mascotCheer 0.6s ease 2;
+        }
+
+        @keyframes mascotCheer {
+
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+
+            30% {
+                transform: scale(1.12) rotate(-6deg);
+            }
+
+            70% {
+                transform: scale(1.12) rotate(6deg);
+            }
+        }
+
+        .welcome-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.7rem, 5vw, 2.3rem);
+            font-weight: 700;
+            margin: 0 0 8px;
+            color: var(--text-primary);
+        }
+
+        .welcome-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .settings-panel {
+            background: var(--surface-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            margin-bottom: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .setting-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .setting-label {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pill-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .pill-option {
+            min-height: 46px;
+            padding: 8px 10px;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--border-subtle);
+            border-bottom: 3px solid var(--border-strong);
+            background: var(--surface-card);
+            color: var(--text-secondary);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
             text-align: center;
         }
 
-        span {
-            font-size: 18px;
-            margin: 0 2px;
+        .pill-option:hover {
+            border-color: var(--accent-primary);
+            color: var(--text-primary);
         }
 
-        .review-item {
-            margin: 10px 0;
-            padding: 5px;
-            border-bottom: 1px dashed #ccc;
+        .pill-option.selected {
+            background: var(--accent-soft);
+            border-color: var(--accent-primary);
+            border-bottom-color: var(--accent-primary-dark);
+            color: var(--accent-primary);
+            box-shadow: 0 2px 8px rgba(79, 70, 229, 0.16);
         }
 
-        .wrong {
-            color: red;
+        [data-theme="dark"] .pill-option.selected {
+            color: #C7D2FE;
+            border-bottom-color: var(--accent-primary);
+        }
+
+        .start-footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .word-count-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            background: var(--surface-tile);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        /* ============================================
+       Screen 2: Active Game Screen
+       ============================================ */
+        .game-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .progress-wrap {
+            flex: 1;
+            min-width: 140px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            background: var(--surface-tile);
+            border-radius: var(--radius-pill);
+            overflow: hidden;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: var(--radius-pill);
+            background: linear-gradient(90deg, var(--accent-secondary), var(--accent-primary));
+            transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .stats-badges {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 12px;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .stat-pill.score {
+            background: var(--gold-soft);
+            color: var(--gold-dark);
+        }
+
+        [data-theme="dark"] .stat-pill.score {
+            color: var(--gold);
+        }
+
+        .stat-pill.streak {
+            background: var(--coral-soft);
+            color: var(--coral-dark);
+            animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        [data-theme="dark"] .stat-pill.streak {
+            color: var(--coral);
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0.6);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Visual Countdown Timer */
+        .timer-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 8px 12px;
+            border-radius: var(--radius-md);
+            background: var(--surface-elevated);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .timer-row.hidden {
+            display: none;
+        }
+
+        .timer-track {
+            flex: 1;
+            height: 10px;
+            background: var(--surface-tile);
+            border-radius: var(--radius-pill);
+            overflow: hidden;
+        }
+
+        .timer-bar {
+            height: 100%;
+            width: 100%;
+            background: var(--mint);
+            border-radius: var(--radius-pill);
+            transition: width 0.25s linear, background-color 0.3s ease;
+        }
+
+        .timer-bar.warn {
+            background: var(--gold);
+        }
+
+        .timer-bar.danger {
+            background: var(--coral);
+            animation: pulseDanger 0.7s ease-in-out infinite;
+        }
+
+        @keyframes pulseDanger {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        .timer-text {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1rem;
+            min-width: 44px;
+            text-align: right;
+            color: var(--text-primary);
+        }
+
+        .timer-text.danger {
+            color: var(--coral);
+        }
+
+        /* Prompt Area */
+        .prompt-card {
+            text-align: center;
+            padding: 20px 12px 16px;
+            border-radius: var(--radius-lg);
+            background: var(--surface-elevated);
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 20px;
+        }
+
+        .prompt-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
+            background: var(--accent-soft);
+            color: var(--accent-primary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .chinese-prompt {
+            font-size: clamp(1.65rem, 5vw, 2.25rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0 0 14px;
+            line-height: 1.3;
+        }
+
+        .audio-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .audio-hint {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Letter Tiles Area */
+        .tiles-area {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px 18px;
+            min-height: 82px;
+            margin: 22px 0 16px;
+            padding: 4px;
+        }
+
+        .word-chunk {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 6px;
+        }
+
+        .tile-static {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: clamp(32px, 7.5vw, 44px);
+            height: clamp(48px, 11vw, 62px);
+            padding: 0 4px;
+            border-radius: var(--radius-md);
+            background: var(--surface-tile);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(1.45rem, 4.5vw, 1.9rem);
+            user-select: none;
+        }
+
+        .tile-static.punct {
+            min-width: auto;
+            background: transparent;
+            border-color: transparent;
+            padding: 0 2px;
+            color: var(--text-secondary);
+            font-size: clamp(1.5rem, 4.5vw, 1.95rem);
+        }
+
+        .tile-input-wrap {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            position: relative;
+        }
+
+        .missingInput {
+            width: clamp(42px, 10vw, 56px);
+            height: clamp(48px, 11vw, 62px);
+            border-radius: var(--radius-md);
+            border: 2.5px solid var(--accent-primary);
+            border-bottom: 4px solid var(--accent-primary-dark);
+            background: var(--surface-card);
+            color: var(--text-primary);
+            text-align: center;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(1.5rem, 4.5vw, 1.95rem);
+            padding: 0;
+            transition: transform 0.12s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .missingInput:focus {
+            outline: none;
+            box-shadow: var(--focus-ring);
+            transform: translateY(-2px);
+        }
+
+        .missingInput.filled-bounce {
+            animation: tileBounce 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes tileBounce {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.12);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .missingInput.hinted {
+            background: var(--gold-soft);
+            border-color: var(--gold);
+            border-bottom-color: var(--gold-dark);
+            color: var(--gold-dark);
+        }
+
+        [data-theme="dark"] .missingInput.hinted {
+            color: var(--gold);
+        }
+
+        .missingInput.correct {
+            background: var(--mint-soft);
+            border-color: var(--mint);
+            border-bottom-color: var(--mint-dark);
+            color: var(--mint-dark);
+        }
+
+        [data-theme="dark"] .missingInput.correct {
+            color: var(--mint);
+        }
+
+        .missingInput.wrong {
+            background: var(--coral-soft);
+            border-color: var(--coral);
+            border-bottom-color: var(--coral-dark);
+            color: var(--coral-dark);
+        }
+
+        [data-theme="dark"] .missingInput.wrong {
+            color: var(--coral);
+        }
+
+        .missingInput.shake {
+            animation: softShake 0.36s ease;
+            border-color: var(--coral);
+        }
+
+        @keyframes softShake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            22% {
+                transform: translateX(-6px);
+            }
+
+            44% {
+                transform: translateX(6px);
+            }
+
+            66% {
+                transform: translateX(-4px);
+            }
+
+            88% {
+                transform: translateX(4px);
+            }
+        }
+
+        .correct-badge {
+            font-family: var(--font-display);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 6px;
+            background: var(--mint-soft);
+            color: var(--mint-dark);
+            border: 1px solid var(--mint-border);
+        }
+
+        [data-theme="dark"] .correct-badge {
+            color: var(--mint);
+        }
+
+        /* Inline Toast Helper */
+        .helper-toast {
+            min-height: 24px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--coral-dark);
+            margin-bottom: 8px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        [data-theme="dark"] .helper-toast {
+            color: var(--coral);
+        }
+
+        .helper-toast.show {
+            opacity: 1;
+        }
+
+        /* Instant Feedback Banner */
+        .feedback-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 18px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 18px;
+            animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+            flex-wrap: wrap;
+        }
+
+        .feedback-banner.show {
+            display: flex;
+        }
+
+        .feedback-banner.correct {
+            background: var(--mint-soft);
+            border: 2px solid var(--mint-border);
+            color: var(--mint-dark);
+        }
+
+        [data-theme="dark"] .feedback-banner.correct {
+            color: var(--mint);
+        }
+
+        .feedback-banner.wrong {
+            background: var(--coral-soft);
+            border: 2px solid var(--coral-border);
+            color: var(--coral-dark);
+        }
+
+        [data-theme="dark"] .feedback-banner.wrong {
+            color: var(--coral);
+        }
+
+        .feedback-text {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.08rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .feedback-word {
+            font-size: 1.2rem;
+            padding: 2px 10px;
+            border-radius: 8px;
+            background: var(--surface-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .game-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .game-actions-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hint-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 22px;
+            height: 22px;
+            padding: 0 6px;
+            border-radius: var(--radius-pill);
+            background: var(--gold);
+            color: #FFFFFF;
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        [data-theme="dark"] .hint-badge {
+            color: #0F172A;
+        }
+
+        .game-actions-right {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        @media (max-width: 480px) {
+            .game-actions {
+                flex-direction: column-reverse;
+                align-items: stretch;
+            }
+
+            .game-actions-left {
+                justify-content: space-between;
+            }
+
+            .game-actions-right .btn {
+                width: 100%;
+            }
+        }
+
+        /* ============================================
+       Screen 3: Result & Review
+       ============================================ */
+        .result-hero {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .result-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: var(--radius-pill);
+            background: var(--gold-soft);
+            color: var(--gold-dark);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(1.25rem, 4vw, 1.65rem);
+            margin-bottom: 12px;
+            border: 2px solid color-mix(in srgb, var(--gold) 50%, transparent);
+        }
+
+        [data-theme="dark"] .result-badge {
+            color: var(--gold);
+        }
+
+        .result-badge.perfect {
+            animation: sparkleGlow 2.4s ease-in-out infinite;
+        }
+
+        @keyframes sparkleGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.25);
+            }
+
+            50% {
+                box-shadow: 0 0 22px 4px rgba(245, 158, 11, 0.4);
+            }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            background: var(--surface-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 14px 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(1.25rem, 4vw, 1.6rem);
+            color: var(--text-primary);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .result-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .review-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .filter-pills {
+            display: flex;
+            gap: 6px;
+        }
+
+        .filter-pill {
+            padding: 5px 14px;
+            border-radius: var(--radius-pill);
+            border: 1.5px solid var(--border-subtle);
+            background: var(--surface-elevated);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .filter-pill.active {
+            background: var(--accent-soft);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .review-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .review-card {
+            border-radius: var(--radius-lg);
+            padding: 14px 16px;
+            border: 2px solid var(--mint-border);
+            background: var(--mint-soft);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .review-card.wrong {
+            border-color: var(--coral-border);
+            background: var(--coral-soft);
+        }
+
+        .review-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .review-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+
+        .review-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--surface-card);
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .review-tiles {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .r-tile {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .r-char {
+            min-width: 30px;
+            height: 36px;
+            padding: 0 5px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.05rem;
+            background: var(--surface-card);
+            border: 1.5px solid var(--border-subtle);
+            color: var(--text-muted);
+        }
+
+        .r-char.user-correct {
+            color: var(--mint-dark);
+            border-color: var(--mint);
+            background: var(--surface-card);
+        }
+
+        [data-theme="dark"] .r-char.user-correct {
+            color: var(--mint);
+        }
+
+        .r-char.user-wrong {
+            color: var(--coral-dark);
+            border-color: var(--coral);
+            text-decoration: line-through;
+            background: var(--surface-card);
+        }
+
+        [data-theme="dark"] .r-char.user-wrong {
+            color: var(--coral);
+        }
+
+        .r-char.punct {
+            background: transparent;
+            border-color: transparent;
+            min-width: auto;
+            padding: 0 2px;
+        }
+
+        .r-expected {
+            font-family: var(--font-display);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--mint-dark);
+        }
+
+        [data-theme="dark"] .r-expected {
+            color: var(--mint);
+        }
+
+        .review-note {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* ============================================
+       Modal: Teacher / Parent Word Bank Importer
+       ============================================ */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 520px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: var(--surface-card);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-subtle);
+            box-shadow: var(--shadow-card);
+            padding: 24px;
+            animation: fadeSlideUp 0.25s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .modal-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .modal-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin: 0 0 14px;
+            line-height: 1.5;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: var(--radius-pill);
+            background: var(--accent-soft);
+            color: var(--accent-primary);
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .file-drop {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            border: 2px dashed var(--border-strong);
+            background: var(--surface-elevated);
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 14px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .file-drop:hover {
+            border-color: var(--accent-primary);
+            background: var(--accent-soft);
+        }
+
+        .file-drop input[type="file"] {
+            display: none;
+        }
+
+        .paste-area {
+            width: 100%;
+            min-height: 110px;
+            padding: 12px;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--border-subtle);
+            background: var(--surface-elevated);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            resize: vertical;
+            margin-bottom: 12px;
+        }
+
+        .paste-area:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: var(--focus-ring);
+        }
+
+        .modal-msg {
+            min-height: 22px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .modal-msg.error {
+            color: var(--coral);
+        }
+
+        .modal-msg.ok {
+            color: var(--mint-dark);
+        }
+
+        [data-theme="dark"] .modal-msg.ok {
+            color: var(--mint);
+        }
+
+        .modal-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Confetti Canvas */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
     </style>
 </head>
 
 <body>
-    <h1>國小英語拼字遊戲</h1>
-    <!-- 遊戲開始區 -->
-    <div id="start">
-        <button id="startBtn">開始遊戲</button>
-    </div>
+    <!-- Confetti Layer -->
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
 
-    <!-- 遊戲進行區 -->
-    <div id="game">
-        <p id="questionNumber"></p>
-        <p id="chinesePrompt"></p>
-        <p id="englishPrompt"></p>
-        <p>剩餘時間: <span id="timer">30</span> 秒</p>
-        <button id="submitBtn">送出</button>
-    </div>
+    <!-- Minimal Sticky Top Navigation -->
+    <header class="topbar">
+        <button type="button" class="brand" id="brandHomeBtn" aria-label="回到首頁">
+            <div class="brand-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+                    <path
+                        d="M32 8L38.2 21.6L53 23.4L42 33.6L44.9 48.2L32 40.9L19.1 48.2L22 33.6L11 23.4L25.8 21.6L32 8Z"
+                        fill="#FDE047" stroke="#F59E0B" stroke-width="3" stroke-linejoin="round" />
+                    <circle cx="26" cy="30" r="2.6" fill="#1E293B" />
+                    <circle cx="38" cy="30" r="2.6" fill="#1E293B" />
+                    <path d="M27.5 36C29.2 38.2 34.8 38.2 36.5 36" stroke="#1E293B" stroke-width="2.6"
+                        stroke-linecap="round" />
+                </svg>
+            </div>
+            <div>
+                <span class="brand-title">國小英語拼字遊戲</span>
+                <span class="brand-sub">拼字小冒險 Starlight Quest</span>
+            </div>
+        </button>
 
-    <!-- 遊戲結果及檢視 -->
-    <div id="result"></div>
-    <div id="review"></div>
+        <div class="nav-actions">
+            <button type="button" class="icon-btn" id="soundToggleBtn" aria-label="切換音效開關" title="音效開關">
+                <span id="soundIcon" aria-hidden="true">🔊</span>
+            </button>
+            <button type="button" class="icon-btn" id="openBankBtn" aria-label="開啟題庫管理" title="題庫管理">
+                <span aria-hidden="true">📚</span>
+                <span class="icon-btn-label">題庫</span>
+            </button>
+            <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="切換深色/淺色模式" title="切換深色/淺色模式">
+                <span class="toggle-icon" aria-hidden="true">☀️</span>
+                <span class="toggle-icon" aria-hidden="true">🌙</span>
+                <span class="toggle-thumb" aria-hidden="true"></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- ========================================
+         Screen 1: Start / Welcome Screen
+         ======================================== -->
+        <section id="startScreen" class="screen active" aria-labelledby="welcomeHeading">
+            <div class="card">
+                <div class="welcome-header">
+                    <div class="mascot-wrap" aria-hidden="true">
+                        <!-- Friendly Owl Explorer Mascot (Inline SVG) -->
+                        <svg viewBox="0 0 140 140" width="112" height="112" fill="none">
+                            <!-- Graduation / Explorer Cap -->
+                            <polygon points="70,12 114,28 70,44 26,28" fill="#4F46E5" stroke="#312E81" stroke-width="3"
+                                stroke-linejoin="round" />
+                            <path d="M106,31 L106,50" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round" />
+                            <circle cx="106" cy="52" r="4.5" fill="#FBBF24" />
+                            <path d="M46,36 C46,26 94,26 94,36 L94,46 C80,52 60,52 46,46 Z" fill="#4338CA" />
+                            <!-- Body -->
+                            <ellipse cx="70" cy="88" rx="44" ry="42" fill="#60A5FA" stroke="#2563EB"
+                                stroke-width="3.5" />
+                            <!-- Belly -->
+                            <ellipse cx="70" cy="98" rx="28" ry="26" fill="#EFF6FF" />
+                            <!-- Feather details on belly -->
+                            <path d="M58 95 Q64 100 70 95 Q76 100 82 95" stroke="#BFDBFE" stroke-width="3"
+                                stroke-linecap="round" fill="none" />
+                            <path d="M62 106 Q70 111 78 106" stroke="#BFDBFE" stroke-width="3" stroke-linecap="round"
+                                fill="none" />
+                            <!-- Wings -->
+                            <ellipse cx="26" cy="92" rx="11" ry="22" transform="rotate(14 26 92)" fill="#3B82F6"
+                                stroke="#1D4ED8" stroke-width="3" />
+                            <ellipse cx="114" cy="92" rx="11" ry="22" transform="rotate(-14 114 92)" fill="#3B82F6"
+                                stroke="#1D4ED8" stroke-width="3" />
+                            <!-- Eye patches -->
+                            <circle cx="53" cy="70" r="16" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5" />
+                            <circle cx="87" cy="70" r="16" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5" />
+                            <!-- Pupils -->
+                            <circle cx="55" cy="70" r="7" fill="#1E293B" />
+                            <circle cx="85" cy="70" r="7" fill="#1E293B" />
+                            <circle cx="57" cy="67" r="2.6" fill="#FFFFFF" />
+                            <circle cx="87" cy="67" r="2.6" fill="#FFFFFF" />
+                            <!-- Rosy Cheeks -->
+                            <ellipse cx="38" cy="83" rx="6" ry="3.5" fill="#FDA4AF" opacity="0.7" />
+                            <ellipse cx="102" cy="83" rx="6" ry="3.5" fill="#FDA4AF" opacity="0.7" />
+                            <!-- Beak -->
+                            <polygon points="70,76 62,86 78,86" fill="#FBBF24" stroke="#D97706" stroke-width="2.5"
+                                stroke-linejoin="round" />
+                            <!-- Feet -->
+                            <ellipse cx="56" cy="128" rx="9" ry="5" fill="#F59E0B" stroke="#B45309"
+                                stroke-width="2.5" />
+                            <ellipse cx="84" cy="128" rx="9" ry="5" fill="#F59E0B" stroke="#B45309"
+                                stroke-width="2.5" />
+                        </svg>
+                    </div>
+                    <h1 id="welcomeHeading" class="welcome-title">準備好拼字冒險了嗎？</h1>
+                    <p class="welcome-subtitle">看中文、聽發音，一起把缺掉的字母拼出來拿星星！</p>
+                </div>
+
+                <div class="settings-panel" role="group" aria-label="遊戲設定">
+                    <div class="setting-group">
+                        <span class="setting-label">🎯 挑戰難度（挖空字母數）</span>
+                        <div class="pill-row" id="difficultyGroup">
+                            <button type="button" class="pill-option" data-difficulty="easy">🌱 輕鬆</button>
+                            <button type="button" class="pill-option selected" data-difficulty="normal">⭐ 標準</button>
+                            <button type="button" class="pill-option" data-difficulty="hard">🚀 挑戰</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <span class="setting-label">📝 練習題數</span>
+                        <div class="pill-row" id="countGroup">
+                            <button type="button" class="pill-option" data-count="5">5 題</button>
+                            <button type="button" class="pill-option selected" data-count="10">10 題</button>
+                            <button type="button" class="pill-option" data-count="15">15 題</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <span class="setting-label">⏱️ 每題倒數計時</span>
+                        <div class="pill-row" id="timerGroup">
+                            <button type="button" class="pill-option" data-timer="0">不限時</button>
+                            <button type="button" class="pill-option selected" data-timer="30">30 秒</button>
+                            <button type="button" class="pill-option" data-timer="45">45 秒</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="start-footer">
+                    <button type="button" class="btn btn-primary btn-lg" id="startBtn">開始冒險！</button>
+                    <span class="word-count-badge" id="wordCountBadge">目前題庫：0 個單字</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+         Screen 2: Active Game Screen
+         ======================================== -->
+        <section id="gameScreen" class="screen" aria-label="遊戲進行中">
+            <div class="card">
+                <!-- Top Status Row -->
+                <div class="game-topbar">
+                    <button type="button" class="btn btn-ghost" id="quitBtn" aria-label="返回首頁">← 返回</button>
+
+                    <div class="progress-wrap">
+                        <div class="progress-label">
+                            <span id="questionNumber">第 1 / 10 題</span>
+                            <span id="roundModeTag" style="color: var(--accent-primary);"></span>
+                        </div>
+                        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                            aria-valuenow="0" id="progressBar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+
+                    <div class="stats-badges">
+                        <span class="stat-pill score" id="scorePill">⭐ 0</span>
+                        <span class="stat-pill streak" id="streakPill" style="display: none;">🔥 連續 2 題!</span>
+                    </div>
+                </div>
+
+                <!-- Visual Countdown Timer -->
+                <div class="timer-row" id="timerRow">
+                    <span aria-hidden="true">⏱️</span>
+                    <div class="timer-track">
+                        <div class="timer-bar" id="timerBar"></div>
+                    </div>
+                    <span class="timer-text" id="timerText">30s</span>
+                </div>
+
+                <!-- Question Prompt Card -->
+                <div class="prompt-card">
+                    <span class="prompt-tag">中文提示</span>
+                    <p class="chinese-prompt" id="chinesePrompt">蘋果</p>
+                    <div class="audio-row" id="audioControls">
+                        <button type="button" class="btn btn-audio" id="speakNormalBtn">🔊 聽發音</button>
+                        <button type="button" class="btn btn-audio" id="speakSlowBtn">🐢 慢速</button>
+                    </div>
+                    <p class="audio-hint" id="audioUnsupportedHint" style="display: none;">目前瀏覽器不支援語音發音功能</p>
+                </div>
+
+                <!-- Letter Tiles Area -->
+                <div class="tiles-area" id="englishPrompt" aria-label="英文拼字作答區"></div>
+
+                <!-- Helper Toast -->
+                <div class="helper-toast" id="helperToast" role="status" aria-live="polite"></div>
+
+                <!-- Instant Feedback Banner -->
+                <div class="feedback-banner" id="feedbackBanner" role="status" aria-live="polite">
+                    <div class="feedback-text" id="feedbackText"></div>
+                    <button type="button" class="btn btn-audio" id="feedbackAudioBtn" aria-label="再聽一次發音">🔊
+                        聽發音</button>
+                </div>
+
+                <!-- Action Buttons Row -->
+                <div class="game-actions">
+                    <div class="game-actions-left">
+                        <button type="button" class="btn btn-gold" id="hintBtn">
+                            💡 提示 <span class="hint-badge" id="hintCountBadge">3</span>
+                        </button>
+                        <button type="button" class="btn btn-ghost" id="skipBtn">跳過</button>
+                    </div>
+                    <div class="game-actions-right">
+                        <button type="button" class="btn btn-primary" id="submitBtn">送出答案</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+         Screen 3: Result & Review Screen
+         ======================================== -->
+        <section id="resultScreen" class="screen" aria-label="遊戲結算">
+            <div class="card">
+                <div class="result-hero">
+                    <div class="mascot-wrap" id="resultMascot" style="width: 96px; height: 96px; margin-bottom: 8px;"
+                        aria-hidden="true">
+                        <svg viewBox="0 0 140 140" width="96" height="96" fill="none">
+                            <polygon points="70,12 114,28 70,44 26,28" fill="#4F46E5" stroke="#312E81" stroke-width="3"
+                                stroke-linejoin="round" />
+                            <path d="M106,31 L106,50" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round" />
+                            <circle cx="106" cy="52" r="4.5" fill="#FBBF24" />
+                            <path d="M46,36 C46,26 94,26 94,36 L94,46 C80,52 60,52 46,46 Z" fill="#4338CA" />
+                            <ellipse cx="70" cy="88" rx="44" ry="42" fill="#60A5FA" stroke="#2563EB"
+                                stroke-width="3.5" />
+                            <ellipse cx="70" cy="98" rx="28" ry="26" fill="#EFF6FF" />
+                            <ellipse cx="26" cy="84" rx="11" ry="22" transform="rotate(-35 26 84)" fill="#3B82F6"
+                                stroke="#1D4ED8" stroke-width="3" />
+                            <ellipse cx="114" cy="84" rx="11" ry="22" transform="rotate(35 114 84)" fill="#3B82F6"
+                                stroke="#1D4ED8" stroke-width="3" />
+                            <circle cx="53" cy="70" r="15" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5" />
+                            <circle cx="87" cy="70" r="15" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5" />
+                            <path d="M46 70 Q53 62 60 70" stroke="#1E293B" stroke-width="4" stroke-linecap="round"
+                                fill="none" />
+                            <path d="M80 70 Q87 62 94 70" stroke="#1E293B" stroke-width="4" stroke-linecap="round"
+                                fill="none" />
+                            <ellipse cx="38" cy="82" rx="6.5" ry="4" fill="#FDA4AF" opacity="0.8" />
+                            <ellipse cx="102" cy="82" rx="6.5" ry="4" fill="#FDA4AF" opacity="0.8" />
+                            <polygon points="70,76 62,86 78,86" fill="#FBBF24" stroke="#D97706" stroke-width="2.5"
+                                stroke-linejoin="round" />
+                            <ellipse cx="56" cy="128" rx="9" ry="5" fill="#F59E0B" stroke="#B45309"
+                                stroke-width="2.5" />
+                            <ellipse cx="84" cy="128" rx="9" ry="5" fill="#F59E0B" stroke="#B45309"
+                                stroke-width="2.5" />
+                        </svg>
+                    </div>
+                    <div class="result-badge" id="resultBadge">🏆 拼字小冠軍！</div>
+                    <p class="welcome-subtitle" id="resultSubtitle">每一次練習都讓你變得更厲害！</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="statScore">0 / 100</div>
+                        <div class="stat-label">總得分</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statCorrect">0 / 10</div>
+                        <div class="stat-label">答對題數</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statStreak">0</div>
+                        <div class="stat-label">最高連勝</div>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button type="button" class="btn btn-primary" id="playAgainBtn">🔄 再玩一次</button>
+                    <button type="button" class="btn btn-gold" id="retryWrongBtn" style="display: none;">🎯
+                        複習錯題</button>
+                    <button type="button" class="btn btn-secondary" id="resultHomeBtn">回首頁</button>
+                </div>
+
+                <div class="review-header">
+                    <h2 class="review-title">答題檢視</h2>
+                    <div class="filter-pills" id="reviewFilterPills" style="display: none;">
+                        <button type="button" class="filter-pill active" data-filter="all">全部</button>
+                        <button type="button" class="filter-pill" data-filter="wrong">只看錯題</button>
+                    </div>
+                </div>
+
+                <div class="review-list" id="reviewList"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================
+       Modal: Teacher / Parent Word Bank Importer
+       ======================================== -->
+    <div class="modal-backdrop" id="bankModal" role="dialog" aria-modal="true" aria-labelledby="bankModalTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="bankModalTitle" class="modal-title">📚 題庫管理（家長／老師專用）</h2>
+                <button type="button" class="icon-btn" id="closeBankBtn" aria-label="關閉視窗">✕</button>
+            </div>
+            <p class="modal-desc">
+                您可以上傳原本的 <code>spelling.html</code> 檔案，或是貼上單字清單（支援 <code>word,中文</code> 格式或
+                <code>{ word: "...", chinese: "..." }</code> 片段），系統會安全地解析並儲存在本機瀏覽器中。
+            </p>
+            <div class="status-pill" id="bankStatusPill">使用內建精選題庫</div>
+
+            <label class="file-drop" for="wordFileInput">
+                <span>📂 點此選擇檔案（.html / .htm / .json / .txt）</span>
+                <input type="file" id="wordFileInput" accept=".html,.htm,.json,.txt" />
+            </label>
+
+            <textarea id="wordPasteArea" class="paste-area"
+                placeholder="或直接貼上單字內容，例如：&#10;apple,蘋果&#10;banana,香蕉&#10;ice cream,冰淇淋"></textarea>
+
+            <div class="modal-msg" id="bankMsg" role="status" aria-live="polite"></div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="resetBankBtn">還原預設題庫</button>
+                <button type="button" class="btn btn-primary" id="importPasteBtn">匯入文字內容</button>
+            </div>
+        </div>
+    </div>
 
     <script>
-        // 單字資料庫，每筆包含英文單字與中文提示
-        const words = [
+        /* ============================================
+           Built-in Starter Word Bank
+           ============================================ */
+        const DEFAULT_WORDS = [
             { word: "a", chinese: "一(個)" },
             { word: "a few", chinese: "一些" },
             { word: "a little", chinese: "一些" },
@@ -1290,234 +3112,1193 @@
             { word: "zoo", chinese: "動物園" }
         ];
 
-        let currentQuestion = 0;
+        /* ============================================
+           Constants & Storage Keys
+           ============================================ */
+        const STORAGE_KEYS = {
+            theme: "sq_theme",
+            sound: "sq_sound_muted",
+            settings: "sq_settings",
+            customBank: "sq_custom_words"
+        };
+
+        const POSITIVE_PHRASES = [
+            "🎉 太棒了！拼對囉！",
+            "🌟 答對了！超厲害！",
+            "✨ 完全正確！給你一顆星！",
+            "👏 拼得真好！繼續保持！"
+        ];
+
+        /* ============================================
+           App State
+           ============================================ */
+        let wordsBank = [...DEFAULT_WORDS];
+        let isCustomBank = false;
+
+        let settings = {
+            difficulty: "normal", // easy | normal | hard
+            count: 10,
+            timer: 30 // 0 = unlimited
+        };
+
+        let soundMuted = false;
+        let audioCtx = null;
+
+        // Game runtime state
+        let screenState = "start"; // start | playing | feedback | result
+        let roundWords = [];
+        let isRetryRound = false;
+        let currentIndex = 0;
         let score = 0;
-        let timerInterval;
-        const totalQuestions = 10;
-        const questionTime = 30; // 每題 30 秒
-        let missingIndices = []; // 當前題目隱藏的字母位置（陣列）
-        let results = []; // 記錄每題答案結果
-        let randomOrder = []; // 儲存隨機題目順序
+        let streak = 0;
+        let maxStreak = 0;
+        let hintsLeft = 3;
+        let missingIndices = [];
+        let results = [];
+        let timerInterval = null;
+        let timeRemaining = 30;
+        let toastTimer = null;
+        let reviewFilter = "all";
 
-        // 取得 DOM 元素
-        const startBtn = document.getElementById('startBtn');
-        const gameDiv = document.getElementById('game');
-        const questionNumberP = document.getElementById('questionNumber');
-        const chinesePromptP = document.getElementById('chinesePrompt');
-        const englishPromptP = document.getElementById('englishPrompt');
-        const timerSpan = document.getElementById('timer');
-        const submitBtn = document.getElementById('submitBtn');
-        const resultDiv = document.getElementById('result');
-        const reviewDiv = document.getElementById('review');
+        /* ============================================
+           DOM Elements
+           ============================================ */
+        const screens = {
+            start: document.getElementById("startScreen"),
+            game: document.getElementById("gameScreen"),
+            result: document.getElementById("resultScreen")
+        };
 
-        // 綁定事件
-        startBtn.addEventListener('click', startGame);
-        submitBtn.addEventListener('click', submitAnswer);
+        const themeToggleBtn = document.getElementById("themeToggleBtn");
+        const soundToggleBtn = document.getElementById("soundToggleBtn");
+        const soundIcon = document.getElementById("soundIcon");
+        const brandHomeBtn = document.getElementById("brandHomeBtn");
+        const openBankBtn = document.getElementById("openBankBtn");
 
-        // 全域鍵盤監聽：若有缺漏輸入框，則自動聚焦第一個空白的輸入框並輸入字母
-        document.addEventListener('keydown', function (e) {
-            if (e.key.length === 1 && /^[a-zA-Z]$/.test(e.key)) {
-                const inputs = document.querySelectorAll('#englishPrompt input');
-                if (inputs.length > 0) {
-                    let target = null;
-                    for (let input of inputs) {
-                        if (!input.value) {
-                            target = input;
-                            break;
+        const wordCountBadge = document.getElementById("wordCountBadge");
+        const startBtn = document.getElementById("startBtn");
+
+        const quitBtn = document.getElementById("quitBtn");
+        const questionNumberEl = document.getElementById("questionNumber");
+        const roundModeTag = document.getElementById("roundModeTag");
+        const progressBar = document.getElementById("progressBar");
+        const progressFill = document.getElementById("progressFill");
+        const scorePill = document.getElementById("scorePill");
+        const streakPill = document.getElementById("streakPill");
+
+        const timerRow = document.getElementById("timerRow");
+        const timerBar = document.getElementById("timerBar");
+        const timerText = document.getElementById("timerText");
+
+        const chinesePromptEl = document.getElementById("chinesePrompt");
+        const englishPromptEl = document.getElementById("englishPrompt");
+        const audioControls = document.getElementById("audioControls");
+        const audioUnsupportedHint = document.getElementById("audioUnsupportedHint");
+        const speakNormalBtn = document.getElementById("speakNormalBtn");
+        const speakSlowBtn = document.getElementById("speakSlowBtn");
+
+        const helperToast = document.getElementById("helperToast");
+        const feedbackBanner = document.getElementById("feedbackBanner");
+        const feedbackText = document.getElementById("feedbackText");
+        const feedbackAudioBtn = document.getElementById("feedbackAudioBtn");
+
+        const hintBtn = document.getElementById("hintBtn");
+        const hintCountBadge = document.getElementById("hintCountBadge");
+        const skipBtn = document.getElementById("skipBtn");
+        const submitBtn = document.getElementById("submitBtn");
+
+        const resultBadge = document.getElementById("resultBadge");
+        const resultSubtitle = document.getElementById("resultSubtitle");
+        const resultMascot = document.getElementById("resultMascot");
+        const statScore = document.getElementById("statScore");
+        const statCorrect = document.getElementById("statCorrect");
+        const statStreak = document.getElementById("statStreak");
+        const playAgainBtn = document.getElementById("playAgainBtn");
+        const retryWrongBtn = document.getElementById("retryWrongBtn");
+        const resultHomeBtn = document.getElementById("resultHomeBtn");
+        const reviewFilterPills = document.getElementById("reviewFilterPills");
+        const reviewList = document.getElementById("reviewList");
+
+        const bankModal = document.getElementById("bankModal");
+        const closeBankBtn = document.getElementById("closeBankBtn");
+        const bankStatusPill = document.getElementById("bankStatusPill");
+        const wordFileInput = document.getElementById("wordFileInput");
+        const wordPasteArea = document.getElementById("wordPasteArea");
+        const bankMsg = document.getElementById("bankMsg");
+        const resetBankBtn = document.getElementById("resetBankBtn");
+        const importPasteBtn = document.getElementById("importPasteBtn");
+
+        const confettiCanvas = document.getElementById("confettiCanvas");
+
+        /* ============================================
+           Utility Helpers
+           ============================================ */
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function shuffle(array) {
+            const arr = array.slice();
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function isAsciiLetter(ch) {
+            return /^[a-zA-Z]$/.test(ch);
+        }
+
+        function showToast(msg) {
+            helperToast.textContent = msg;
+            helperToast.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                helperToast.classList.remove("show");
+            }, 2400);
+        }
+
+        /* ============================================
+           Web Audio API Sound Effects (Gentle & Warm)
+           ============================================ */
+        function ensureAudioCtx() {
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) audioCtx = new AudioContext();
+                }
+                if (audioCtx && audioCtx.state === "suspended") {
+                    audioCtx.resume();
+                }
+            } catch (e) {
+                // Ignore audio errors safely
+            }
+        }
+
+        function playTone(freq, startOffset, duration, type = "sine", volume = 0.14) {
+            if (soundMuted) return;
+            try {
+                ensureAudioCtx();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime + startOffset;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + duration + 0.02);
+            } catch (e) {
+                // Ignore
+            }
+        }
+
+        function playCorrectSound() {
+            playTone(523.25, 0, 0.16, "triangle", 0.16);    // C5
+            playTone(659.25, 0.11, 0.18, "triangle", 0.16); // E5
+            playTone(783.99, 0.22, 0.32, "triangle", 0.18); // G5
+        }
+
+        function playWrongSound() {
+            playTone(293.66, 0, 0.16, "sine", 0.13);   // D4
+            playTone(246.94, 0.14, 0.24, "sine", 0.12); // B3
+        }
+
+        function playHintSound() {
+            playTone(880, 0, 0.12, "sine", 0.1);
+            playTone(1174.66, 0.08, 0.18, "sine", 0.09);
+        }
+
+        function playClickSound() {
+            playTone(440, 0, 0.05, "sine", 0.05);
+        }
+
+        /* ============================================
+           Speech Synthesis Pronunciation
+           ============================================ */
+        const supportsSpeech = typeof window !== "undefined" && "speechSynthesis" in window;
+
+        function speakWord(word, rate = 0.95) {
+            if (!supportsSpeech) return;
+            try {
+                window.speechSynthesis.cancel();
+                // Clean parentheses for smoother pronunciation while keeping words intact
+                const cleanWord = word.replace(/[()]/g, "");
+                const utter = new SpeechSynthesisUtterance(cleanWord);
+                utter.lang = "en-US";
+                utter.rate = rate;
+                utter.pitch = 1.05;
+                window.speechSynthesis.speak(utter);
+            } catch (e) {
+                // Ignore speech errors
+            }
+        }
+
+        /* ============================================
+           Theme Management
+           ============================================ */
+        function applyTheme(theme) {
+            document.documentElement.setAttribute("data-theme", theme);
+            try {
+                localStorage.setItem(STORAGE_KEYS.theme, theme);
+            } catch (e) { }
+        }
+
+        function initTheme() {
+            let saved = null;
+            try {
+                saved = localStorage.getItem(STORAGE_KEYS.theme);
+            } catch (e) { }
+            if (saved === "dark" || saved === "light") {
+                applyTheme(saved);
+            } else {
+                const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                applyTheme(prefersDark ? "dark" : "light");
+            }
+        }
+
+        themeToggleBtn.addEventListener("click", () => {
+            const current = document.documentElement.getAttribute("data-theme") || "light";
+            applyTheme(current === "dark" ? "light" : "dark");
+            playClickSound();
+        });
+
+        /* ============================================
+           Sound Toggle Persistence
+           ============================================ */
+        function initSound() {
+            try {
+                soundMuted = localStorage.getItem(STORAGE_KEYS.sound) === "1";
+            } catch (e) { }
+            soundIcon.textContent = soundMuted ? "🔇" : "🔊";
+        }
+
+        soundToggleBtn.addEventListener("click", () => {
+            soundMuted = !soundMuted;
+            soundIcon.textContent = soundMuted ? "🔇" : "🔊";
+            try {
+                localStorage.setItem(STORAGE_KEYS.sound, soundMuted ? "1" : "0");
+            } catch (e) { }
+            if (!soundMuted) playClickSound();
+        });
+
+        /* ============================================
+           Settings & Word Bank Persistence
+           ============================================ */
+        function loadSettings() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.settings);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (["easy", "normal", "hard"].includes(parsed.difficulty)) settings.difficulty = parsed.difficulty;
+                    if ([5, 10, 15].includes(parsed.count)) settings.count = parsed.count;
+                    if ([0, 30, 45].includes(parsed.timer)) settings.timer = parsed.timer;
+                }
+            } catch (e) { }
+            syncSettingPills();
+        }
+
+        function saveSettings() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
+            } catch (e) { }
+        }
+
+        function syncSettingPills() {
+            document.querySelectorAll("#difficultyGroup .pill-option").forEach(btn => {
+                btn.classList.toggle("selected", btn.dataset.difficulty === settings.difficulty);
+            });
+            document.querySelectorAll("#countGroup .pill-option").forEach(btn => {
+                btn.classList.toggle("selected", Number(btn.dataset.count) === settings.count);
+            });
+            document.querySelectorAll("#timerGroup .pill-option").forEach(btn => {
+                btn.classList.toggle("selected", Number(btn.dataset.timer) === settings.timer);
+            });
+        }
+
+        function loadWordBank() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.customBank);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        wordsBank = parsed;
+                        isCustomBank = true;
+                        updateBankUI();
+                        return;
+                    }
+                }
+            } catch (e) { }
+            wordsBank = [...DEFAULT_WORDS];
+            isCustomBank = false;
+            updateBankUI();
+        }
+
+        function updateBankUI() {
+            wordCountBadge.textContent = `目前題庫：${wordsBank.length} 個單字`;
+            bankStatusPill.textContent = isCustomBank
+                ? `已載入自訂題庫：${wordsBank.length} 個單字`
+                : `使用內建精選題庫：${wordsBank.length} 個單字`;
+        }
+
+        /* Safe parser for spelling.html / JSON / CSV text (NO eval / new Function) */
+        function parseWordBankText(text) {
+            const results = [];
+            const seen = new Set();
+
+            const addItem = (w, c) => {
+                const word = String(w || "").trim();
+                const chinese = String(c || "").trim();
+                if (!word || !chinese) return;
+                // Must contain at least one ASCII letter to be playable
+                if (!/[a-zA-Z]/.test(word)) return;
+                const key = `${word.toLowerCase()}__${chinese}`;
+                if (seen.has(key)) return;
+                seen.add(key);
+                results.push({ word, chinese });
+            };
+
+            // 1. Try strict JSON array
+            try {
+                const trimmed = text.trim();
+                if (trimmed.startsWith("[")) {
+                    const parsed = JSON.parse(trimmed);
+                    if (Array.isArray(parsed)) {
+                        parsed.forEach(item => addItem(item.word, item.chinese));
+                        if (results.length > 0) return results;
+                    }
+                }
+            } catch (e) { }
+
+            // 2. Regex match { word: "...", chinese: "..." } (handles spelling.html safely)
+            const objRegex = /\{\s*word\s*:\s*(['"])(.*?)\1\s*,\s*chinese\s*:\s*(['"])(.*?)\3\s*\}/g;
+            let match;
+            while ((match = objRegex.exec(text)) !== null) {
+                addItem(match[2], match[4]);
+            }
+            if (results.length > 0) return results;
+
+            // 3. Fallback: line-by-line "word,chinese" or "word\tchinese"
+            const lines = text.split(/\r?\n/);
+            for (const line of lines) {
+                const clean = line.trim();
+                if (!clean) continue;
+                const sepIdx = clean.search(/[\t,，]/);
+                if (sepIdx > 0) {
+                    addItem(clean.slice(0, sepIdx), clean.slice(sepIdx + 1));
+                }
+            }
+            return results;
+        }
+
+        /* ============================================
+           Screen Switching
+           ============================================ */
+        function showScreen(name) {
+            Object.values(screens).forEach(el => el.classList.remove("active"));
+            screens[name].classList.add("active");
+            if (name === "start") screenState = "start";
+            if (name === "result") screenState = "result";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        /* ============================================
+           Game Logic
+           ============================================ */
+        function pickHiddenIndices(word, difficulty) {
+            const letterIndices = [];
+            for (let i = 0; i < word.length; i++) {
+                if (isAsciiLetter(word[i])) {
+                    letterIndices.push(i);
+                }
+            }
+            if (letterIndices.length <= 1) {
+                return letterIndices;
+            }
+
+            let targetCount = 1;
+            const total = letterIndices.length;
+
+            if (difficulty === "easy") {
+                // 1–2 letters hidden (never hide all unless 1 letter)
+                const maxEasy = Math.min(2, total - 1);
+                targetCount = Math.floor(Math.random() * maxEasy) + 1;
+            } else if (difficulty === "normal") {
+                // 1–4 letters hidden, balanced
+                const maxNormal = Math.min(4, Math.max(1, total - 1));
+                targetCount = Math.floor(Math.random() * maxNormal) + 1;
+            } else {
+                // hard: up to 60% of letters hidden
+                const maxHard = Math.max(1, Math.min(total - 1, Math.ceil(total * 0.6)));
+                const minHard = Math.max(1, Math.min(maxHard, Math.floor(total * 0.35)));
+                targetCount = Math.floor(Math.random() * (maxHard - minHard + 1)) + minHard;
+            }
+
+            return shuffle(letterIndices).slice(0, targetCount).sort((a, b) => a - b);
+        }
+
+        function startGame(customWordList = null, retryMode = false) {
+            ensureAudioCtx();
+            playClickSound();
+            clearInterval(timerInterval);
+            stopConfetti();
+
+            isRetryRound = retryMode;
+            if (customWordList && customWordList.length > 0) {
+                roundWords = shuffle(customWordList);
+            } else {
+                const count = Math.min(settings.count, wordsBank.length);
+                roundWords = shuffle(wordsBank).slice(0, count);
+            }
+
+            currentIndex = 0;
+            score = 0;
+            streak = 0;
+            maxStreak = 0;
+            hintsLeft = 3;
+            results = [];
+
+            roundModeTag.textContent = isRetryRound ? "錯題複習" : "";
+            updateStatsUI();
+            showScreen("game");
+            renderQuestion();
+        }
+
+        function updateStatsUI() {
+            scorePill.textContent = `⭐ ${score}`;
+            if (streak >= 2) {
+                streakPill.style.display = "inline-flex";
+                streakPill.textContent = `🔥 連續 ${streak} 題!`;
+            } else {
+                streakPill.style.display = "none";
+            }
+            hintCountBadge.textContent = hintsLeft;
+            hintBtn.disabled = hintsLeft <= 0 || screenState !== "playing";
+        }
+
+        function renderQuestion() {
+            if (currentIndex >= roundWords.length) {
+                endGame();
+                return;
+            }
+
+            screenState = "playing";
+            const currentObj = roundWords[currentIndex];
+            const currentWord = currentObj.word;
+
+            // Progress bar
+            const qNum = currentIndex + 1;
+            const total = roundWords.length;
+            questionNumberEl.textContent = `第 ${qNum} / ${total} 題`;
+            const pct = Math.round(((qNum - 1) / total) * 100);
+            progressFill.style.width = `${pct}%`;
+            progressBar.setAttribute("aria-valuenow", String(pct));
+
+            // Prompt
+            chinesePromptEl.textContent = currentObj.chinese;
+            feedbackBanner.className = "feedback-banner";
+            helperToast.classList.remove("show");
+            submitBtn.textContent = "送出答案";
+            submitBtn.className = "btn btn-primary";
+            skipBtn.style.display = "inline-flex";
+            hintBtn.style.display = "inline-flex";
+
+            // Pick hidden indices (ONLY ASCII letters)
+            missingIndices = pickHiddenIndices(currentWord, settings.difficulty);
+
+            // Render tiles grouped by space-separated chunks so multi-word phrases don't break mid-word
+            englishPromptEl.innerHTML = "";
+            const chunks = currentWord.split(" ");
+            let charPointer = 0;
+
+            chunks.forEach((chunk, chunkIdx) => {
+                const chunkEl = document.createElement("div");
+                chunkEl.className = "word-chunk";
+
+                for (let c = 0; c < chunk.length; c++) {
+                    const i = charPointer + c;
+                    const ch = currentWord[i];
+
+                    if (missingIndices.includes(i)) {
+                        const wrap = document.createElement("div");
+                        wrap.className = "tile-input-wrap";
+
+                        const input = document.createElement("input");
+                        input.type = "text";
+                        input.className = "missingInput";
+                        input.maxLength = 1;
+                        input.setAttribute("autocomplete", "off");
+                        input.setAttribute("autocapitalize", "none");
+                        input.setAttribute("autocorrect", "off");
+                        input.setAttribute("spellcheck", "false");
+                        input.setAttribute("inputmode", "text");
+                        input.setAttribute("aria-label", `第 ${missingIndices.indexOf(i) + 1} 個缺漏字母`);
+                        input.dataset.wordIndex = String(i);
+                        input.dataset.blankPos = String(missingIndices.indexOf(i));
+
+                        attachInputHandlers(input);
+                        wrap.appendChild(input);
+                        chunkEl.appendChild(wrap);
+                    } else {
+                        const span = document.createElement("span");
+                        span.className = isAsciiLetter(ch) ? "tile-static" : "tile-static punct";
+                        span.textContent = ch;
+                        chunkEl.appendChild(span);
+                    }
+                }
+
+                englishPromptEl.appendChild(chunkEl);
+                charPointer += chunk.length + 1; // +1 for the space separator
+            });
+
+            updateStatsUI();
+            startTimer();
+
+            // Focus first input smoothly
+            const firstInput = englishPromptEl.querySelector(".missingInput");
+            if (firstInput) {
+                setTimeout(() => firstInput.focus(), 60);
+            }
+        }
+
+        function getBlankInputs() {
+            return Array.from(englishPromptEl.querySelectorAll(".missingInput"));
+        }
+
+        function attachInputHandlers(input) {
+            input.addEventListener("input", (e) => {
+                if (screenState !== "playing") return;
+                const val = input.value.replace(/[^a-zA-Z]/g, "").slice(-1);
+                input.value = val;
+                if (val) {
+                    input.classList.remove("filled-bounce", "shake");
+                    void input.offsetWidth;
+                    input.classList.add("filled-bounce");
+
+                    // Auto-advance to next empty input, or next input
+                    const inputs = getBlankInputs();
+                    const idx = inputs.indexOf(input);
+                    const nextEmpty = inputs.slice(idx + 1).find(inp => !inp.value && !inp.disabled);
+                    if (nextEmpty) {
+                        nextEmpty.focus();
+                    } else if (idx + 1 < inputs.length && !inputs[idx + 1].disabled) {
+                        inputs[idx + 1].focus();
+                    }
+                }
+            });
+
+            input.addEventListener("keydown", (e) => {
+                if (screenState !== "playing") return;
+                const inputs = getBlankInputs();
+                const idx = inputs.indexOf(input);
+
+                if (e.key === "Backspace") {
+                    if (!input.value && idx > 0) {
+                        e.preventDefault();
+                        const prev = inputs[idx - 1];
+                        if (!prev.disabled) {
+                            prev.value = "";
+                            prev.focus();
                         }
                     }
-                    if (target) {
-                        target.focus();
-                        target.value = e.key;
+                } else if (e.key === "ArrowLeft") {
+                    if (idx > 0) {
                         e.preventDefault();
+                        inputs[idx - 1].focus();
+                    }
+                } else if (e.key === "ArrowRight") {
+                    if (idx < inputs.length - 1) {
+                        e.preventDefault();
+                        inputs[idx + 1].focus();
+                    }
+                } else if (e.key === "Enter") {
+                    e.preventDefault();
+                    trySubmitAnswer();
+                }
+            });
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            if (settings.timer <= 0) {
+                timerRow.classList.add("hidden");
+                return;
+            }
+
+            timerRow.classList.remove("hidden");
+            timeRemaining = settings.timer;
+            updateTimerUI();
+
+            timerInterval = setInterval(() => {
+                timeRemaining -= 1;
+                updateTimerUI();
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    finalizeAnswer(true);
+                }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            const ratio = Math.max(0, timeRemaining / settings.timer);
+            timerBar.style.width = `${ratio * 100}%`;
+            timerText.textContent = `${Math.max(0, timeRemaining)}s`;
+
+            timerBar.classList.remove("warn", "danger");
+            timerText.classList.remove("danger");
+
+            if (ratio <= 0.25 || timeRemaining <= 5) {
+                timerBar.classList.add("danger");
+                timerText.classList.add("danger");
+            } else if (ratio <= 0.5) {
+                timerBar.classList.add("warn");
+            }
+        }
+
+        function useHint() {
+            if (screenState !== "playing" || hintsLeft <= 0) return;
+            const inputs = getBlankInputs();
+            const emptyInputs = inputs.filter(inp => !inp.value && !inp.disabled);
+            if (emptyInputs.length === 0) {
+                showToast("所有格子都已經填好囉！");
+                return;
+            }
+
+            const target = emptyInputs[Math.floor(Math.random() * emptyInputs.length)];
+            const wordIdx = Number(target.dataset.wordIndex);
+            const correctChar = roundWords[currentIndex].word[wordIdx];
+
+            target.value = correctChar;
+            target.disabled = true;
+            target.classList.add("hinted", "filled-bounce");
+
+            hintsLeft -= 1;
+            playHintSound();
+            updateStatsUI();
+
+            const nextEmpty = getBlankInputs().find(inp => !inp.value && !inp.disabled);
+            if (nextEmpty) nextEmpty.focus();
+        }
+
+        function trySubmitAnswer() {
+            if (screenState === "feedback") {
+                goNextQuestion();
+                return;
+            }
+            if (screenState !== "playing") return;
+
+            const inputs = getBlankInputs();
+            const emptyInputs = inputs.filter(inp => !inp.value.trim());
+
+            if (emptyInputs.length > 0) {
+                emptyInputs.forEach(inp => {
+                    inp.classList.remove("shake");
+                    void inp.offsetWidth;
+                    inp.classList.add("shake");
+                });
+                emptyInputs[0].focus();
+                showToast("還有格子沒填完喔！");
+                return;
+            }
+
+            finalizeAnswer(false);
+        }
+
+        function finalizeAnswer(isTimeoutOrSkip = false) {
+            if (screenState !== "playing") return;
+            clearInterval(timerInterval);
+            screenState = "feedback";
+
+            const currentObj = roundWords[currentIndex];
+            const currentWord = currentObj.word;
+            const inputs = getBlankInputs();
+            const userAnswers = [];
+            let isCorrect = true;
+
+            inputs.forEach(inp => {
+                const wordIdx = Number(inp.dataset.wordIndex);
+                const expected = currentWord[wordIdx];
+                const actual = inp.value.trim();
+                userAnswers.push(actual);
+                inp.disabled = true;
+
+                if (actual.toLowerCase() === expected.toLowerCase()) {
+                    inp.classList.remove("hinted");
+                    inp.classList.add("correct");
+                } else {
+                    isCorrect = false;
+                    inp.classList.remove("hinted");
+                    inp.classList.add("wrong");
+                    const badge = document.createElement("span");
+                    badge.className = "correct-badge";
+                    badge.textContent = expected;
+                    inp.parentElement.appendChild(badge);
+                }
+            });
+
+            if (isCorrect && !isTimeoutOrSkip) {
+                score += 10;
+                streak += 1;
+                if (streak > maxStreak) maxStreak = streak;
+                playCorrectSound();
+                const phrase = POSITIVE_PHRASES[Math.floor(Math.random() * POSITIVE_PHRASES.length)];
+                feedbackBanner.className = "feedback-banner show correct";
+                feedbackText.innerHTML = `${escapeHTML(phrase)} <span>+10 分</span>`;
+            } else {
+                streak = 0;
+                playWrongSound();
+                feedbackBanner.className = "feedback-banner show wrong";
+                const prefix = isTimeoutOrSkip ? "時間到！正確拼法是：" : "差一點點！正確拼法是：";
+                feedbackText.innerHTML = `${prefix}<span class="feedback-word">${escapeHTML(currentWord)}</span>`;
+            }
+
+            results.push({
+                chinese: currentObj.chinese,
+                word: currentWord,
+                missingIndices: missingIndices.slice(),
+                userAnswers,
+                correct: isCorrect && !isTimeoutOrSkip
+            });
+
+            // Update progress bar to reflect answered question
+            const pct = Math.round(((currentIndex + 1) / roundWords.length) * 100);
+            progressFill.style.width = `${pct}%`;
+            progressBar.setAttribute("aria-valuenow", String(pct));
+
+            updateStatsUI();
+            hintBtn.style.display = "none";
+            skipBtn.style.display = "none";
+
+            const isLast = currentIndex + 1 >= roundWords.length;
+            submitBtn.textContent = isLast ? "看成績！" : "下一題 →";
+            submitBtn.className = isCorrect && !isTimeoutOrSkip ? "btn btn-success" : "btn btn-primary";
+        }
+
+        function goNextQuestion() {
+            currentIndex += 1;
+            if (currentIndex >= roundWords.length) {
+                endGame();
+            } else {
+                renderQuestion();
+            }
+        }
+
+        function endGame() {
+            clearInterval(timerInterval);
+            screenState = "result";
+
+            const total = roundWords.length;
+            const maxScore = total * 10;
+            const correctCount = results.filter(r => r.correct).length;
+            const wrongItems = results.filter(r => !r.correct);
+            const ratio = total > 0 ? correctCount / total : 0;
+
+            statScore.textContent = `${score} / ${maxScore}`;
+            statCorrect.textContent = `${correctCount} / ${total}`;
+            statStreak.textContent = `${maxStreak}`;
+
+            resultBadge.classList.remove("perfect");
+            resultMascot.classList.remove("cheer");
+
+            if (ratio === 1) {
+                resultBadge.textContent = "🏆 拼字小冠軍！";
+                resultBadge.classList.add("perfect");
+                resultMascot.classList.add("cheer");
+                resultSubtitle.textContent = "太不可思議了，全部拼對獲得滿分星星！";
+                launchConfetti(110);
+            } else if (ratio >= 0.8) {
+                resultBadge.textContent = "🌟 超級拼字高手！";
+                resultMascot.classList.add("cheer");
+                resultSubtitle.textContent = "表現超級棒，再一點點就滿分囉！";
+                launchConfetti(65);
+            } else if (ratio >= 0.6) {
+                resultBadge.textContent = "👏 做得很好，再加油！";
+                resultSubtitle.textContent = "你已經掌握好多單字了，繼續練習會更強！";
+            } else {
+                resultBadge.textContent = "💪 每次練習都更進步！";
+                resultSubtitle.textContent = "別灰心，點下方「複習錯題」再試一次吧！";
+            }
+
+            if (wrongItems.length > 0) {
+                retryWrongBtn.style.display = "inline-flex";
+                reviewFilterPills.style.display = "flex";
+            } else {
+                retryWrongBtn.style.display = "none";
+                reviewFilterPills.style.display = "none";
+            }
+
+            reviewFilter = "all";
+            document.querySelectorAll("#reviewFilterPills .filter-pill").forEach(p => {
+                p.classList.toggle("active", p.dataset.filter === "all");
+            });
+            renderReviewList();
+            showScreen("result");
+        }
+
+        function renderReviewList() {
+            const items = reviewFilter === "wrong"
+                ? results.map((r, i) => ({ r, i })).filter(x => !x.r.correct)
+                : results.map((r, i) => ({ r, i }));
+
+            reviewList.innerHTML = "";
+
+            items.forEach(({ r, i }) => {
+                const card = document.createElement("div");
+                card.className = `review-card ${r.correct ? "" : "wrong"}`;
+
+                const top = document.createElement("div");
+                top.className = "review-card-top";
+                top.innerHTML = `
+          <div class="review-meta">
+            <span class="review-num">${i + 1}</span>
+            <span>${r.correct ? "✅" : "❌"}</span>
+            <span>${escapeHTML(r.chinese)}</span>
+          </div>
+        `;
+                const listenBtn = document.createElement("button");
+                listenBtn.type = "button";
+                listenBtn.className = "btn btn-audio";
+                listenBtn.style.minHeight = "34px";
+                listenBtn.style.padding = "2px 12px";
+                listenBtn.style.fontSize = "0.82rem";
+                listenBtn.textContent = "🔊 發音";
+                listenBtn.addEventListener("click", () => speakWord(r.word, 0.9));
+                top.appendChild(listenBtn);
+
+                const tilesRow = document.createElement("div");
+                tilesRow.className = "review-tiles";
+
+                for (let idx = 0; idx < r.word.length; idx++) {
+                    const ch = r.word[idx];
+                    if (ch === " ") {
+                        const spacer = document.createElement("span");
+                        spacer.style.width = "10px";
+                        tilesRow.appendChild(spacer);
+                        continue;
+                    }
+
+                    const wrap = document.createElement("div");
+                    wrap.className = "r-tile";
+
+                    const box = document.createElement("span");
+                    if (r.missingIndices.includes(idx)) {
+                        const pos = r.missingIndices.indexOf(idx);
+                        const userChar = r.userAnswers[pos] || "-";
+                        const matched = userChar.toLowerCase() === ch.toLowerCase();
+                        box.className = `r-char ${matched ? "user-correct" : "user-wrong"}`;
+                        box.textContent = userChar;
+                        wrap.appendChild(box);
+                        if (!matched) {
+                            const exp = document.createElement("span");
+                            exp.className = "r-expected";
+                            exp.textContent = ch;
+                            wrap.appendChild(exp);
+                        }
+                    } else {
+                        box.className = isAsciiLetter(ch) ? "r-char" : "r-char punct";
+                        box.textContent = ch;
+                        wrap.appendChild(box);
+                    }
+
+                    tilesRow.appendChild(wrap);
+                }
+
+                const note = document.createElement("div");
+                note.className = "review-note";
+                note.textContent = `正確單字：${r.word}`;
+
+                card.appendChild(top);
+                card.appendChild(tilesRow);
+                card.appendChild(note);
+                reviewList.appendChild(card);
+            });
+        }
+
+        /* ============================================
+           Confetti Animation (Subtle & Pleasant)
+           ============================================ */
+        let confettiAnimId = null;
+        let confettiParticles = [];
+
+        function launchConfetti(count = 80) {
+            if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            const ctx = confettiCanvas.getContext("2d");
+            const w = confettiCanvas.width = window.innerWidth;
+            const h = confettiCanvas.height = window.innerHeight;
+            const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+            const colors = isDark
+                ? ["#818CF8", "#60A5FA", "#FBBF24", "#34D399", "#FB7185"]
+                : ["#4F46E5", "#3B82F6", "#F59E0B", "#10B981", "#F472B6"];
+
+            confettiParticles = Array.from({ length: count }, () => ({
+                x: Math.random() * w,
+                y: -20 - Math.random() * h * 0.4,
+                r: 4 + Math.random() * 5,
+                dx: (Math.random() - 0.5) * 3,
+                dy: 2.5 + Math.random() * 3.5,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                tilt: Math.random() * Math.PI,
+                tiltSpeed: 0.05 + Math.random() * 0.08
+            }));
+
+            let frames = 0;
+            const draw = () => {
+                ctx.clearRect(0, 0, w, h);
+                confettiParticles.forEach(p => {
+                    p.x += p.dx;
+                    p.y += p.dy;
+                    p.tilt += p.tiltSpeed;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.tilt);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.r, -p.r * 0.5, p.r * 2, p.r);
+                    ctx.restore();
+                });
+                frames += 1;
+                if (frames < 210) {
+                    confettiAnimId = requestAnimationFrame(draw);
+                } else {
+                    ctx.clearRect(0, 0, w, h);
+                }
+            };
+            draw();
+        }
+
+        function stopConfetti() {
+            if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+            const ctx = confettiCanvas.getContext("2d");
+            ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        }
+
+        /* ============================================
+           Event Listeners
+           ============================================ */
+        // Settings pills
+        document.querySelectorAll("#difficultyGroup .pill-option").forEach(btn => {
+            btn.addEventListener("click", () => {
+                settings.difficulty = btn.dataset.difficulty;
+                syncSettingPills();
+                saveSettings();
+                playClickSound();
+            });
+        });
+
+        document.querySelectorAll("#countGroup .pill-option").forEach(btn => {
+            btn.addEventListener("click", () => {
+                settings.count = Number(btn.dataset.count);
+                syncSettingPills();
+                saveSettings();
+                playClickSound();
+            });
+        });
+
+        document.querySelectorAll("#timerGroup .pill-option").forEach(btn => {
+            btn.addEventListener("click", () => {
+                settings.timer = Number(btn.dataset.timer);
+                syncSettingPills();
+                saveSettings();
+                playClickSound();
+            });
+        });
+
+        // Main buttons
+        startBtn.addEventListener("click", () => startGame());
+        submitBtn.addEventListener("click", trySubmitAnswer);
+        hintBtn.addEventListener("click", useHint);
+        skipBtn.addEventListener("click", () => finalizeAnswer(true));
+
+        speakNormalBtn.addEventListener("click", () => {
+            if (roundWords[currentIndex]) speakWord(roundWords[currentIndex].word, 0.95);
+        });
+        speakSlowBtn.addEventListener("click", () => {
+            if (roundWords[currentIndex]) speakWord(roundWords[currentIndex].word, 0.62);
+        });
+        feedbackAudioBtn.addEventListener("click", () => {
+            if (roundWords[currentIndex]) speakWord(roundWords[currentIndex].word, 0.9);
+        });
+
+        function goHome() {
+            clearInterval(timerInterval);
+            stopConfetti();
+            showScreen("start");
+        }
+
+        quitBtn.addEventListener("click", goHome);
+        brandHomeBtn.addEventListener("click", goHome);
+        resultHomeBtn.addEventListener("click", goHome);
+        playAgainBtn.addEventListener("click", () => startGame());
+        retryWrongBtn.addEventListener("click", () => {
+            const missed = results.filter(r => !r.correct).map(r => ({ word: r.word, chinese: r.chinese }));
+            if (missed.length > 0) startGame(missed, true);
+        });
+
+        // Review filter pills
+        document.querySelectorAll("#reviewFilterPills .filter-pill").forEach(btn => {
+            btn.addEventListener("click", () => {
+                reviewFilter = btn.dataset.filter;
+                document.querySelectorAll("#reviewFilterPills .filter-pill").forEach(p => {
+                    p.classList.toggle("active", p === btn);
+                });
+                renderReviewList();
+            });
+        });
+
+        // Global keyboard handler (guarded strictly to active gameplay)
+        document.addEventListener("keydown", (e) => {
+            if (bankModal.classList.contains("open")) {
+                if (e.key === "Escape") closeBankModal();
+                return;
+            }
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+            if (screenState === "feedback") {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    goNextQuestion();
+                }
+                return;
+            }
+
+            if (screenState !== "playing") return;
+
+            // If user is already focused inside a blank input, let the input handle it
+            if (document.activeElement && document.activeElement.classList.contains("missingInput")) {
+                return;
+            }
+
+            if (e.key === "Enter") {
+                e.preventDefault();
+                trySubmitAnswer();
+                return;
+            }
+
+            if (e.key.length === 1 && isAsciiLetter(e.key)) {
+                const inputs = getBlankInputs();
+                const target = inputs.find(inp => !inp.value && !inp.disabled);
+                if (target) {
+                    e.preventDefault();
+                    target.value = e.key;
+                    target.classList.remove("filled-bounce", "shake");
+                    void target.offsetWidth;
+                    target.classList.add("filled-bounce");
+
+                    const idx = inputs.indexOf(target);
+                    const nextEmpty = inputs.slice(idx + 1).find(inp => !inp.value && !inp.disabled);
+                    if (nextEmpty) {
+                        nextEmpty.focus();
+                    } else {
+                        target.focus();
                     }
                 }
             }
         });
 
-        // 洗牌函數 (Fisher-Yates shuffle)
-        function shuffle(array) {
-            for (let i = array.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [array[i], array[j]] = [array[j], array[i]];
-            }
-            return array;
+        /* ============================================
+           Word Bank Importer Modal
+           ============================================ */
+        function openBankModal() {
+            bankMsg.textContent = "";
+            bankMsg.className = "modal-msg";
+            updateBankUI();
+            bankModal.classList.add("open");
         }
 
-        // 開始遊戲：初始化參數、產生隨機題目順序、隱藏開始區、顯示遊戲區
-        function startGame() {
-            currentQuestion = 0;
-            score = 0;
-            results = [];
-            resultDiv.innerHTML = "";
-            reviewDiv.innerHTML = "";
-            resultDiv.classList.remove("win");
-            // 產生隨機順序（從 0 到 words.length-1 隨機排列，取前 totalQuestions 個）
-            randomOrder = Array.from(Array(words.length).keys());
-            shuffle(randomOrder);
-            randomOrder = randomOrder.slice(0, totalQuestions);
-
-            document.getElementById('start').style.display = "none";
-            gameDiv.style.display = "block";
-            nextQuestion();
+        function closeBankModal() {
+            bankModal.classList.remove("open");
         }
 
-        // 顯示下一題
-        function nextQuestion() {
-            if (currentQuestion >= totalQuestions) {
-                endGame();
+        openBankBtn.addEventListener("click", openBankModal);
+        closeBankBtn.addEventListener("click", closeBankModal);
+        bankModal.addEventListener("click", (e) => {
+            if (e.target === bankModal) closeBankModal();
+        });
+
+        wordFileInput.addEventListener("change", (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                const parsed = parseWordBankText(String(reader.result || ""));
+                if (parsed.length === 0) {
+                    bankMsg.textContent = "找不到有效的單字資料，請確認檔案格式。";
+                    bankMsg.className = "modal-msg error";
+                    return;
+                }
+                wordsBank = parsed;
+                isCustomBank = true;
+                try {
+                    localStorage.setItem(STORAGE_KEYS.customBank, JSON.stringify(parsed));
+                } catch (err) { }
+                updateBankUI();
+                bankMsg.textContent = `✅ 成功匯入 ${parsed.length} 個單字！`;
+                bankMsg.className = "modal-msg ok";
+            };
+            reader.onerror = () => {
+                bankMsg.textContent = "讀取檔案失敗，請再試一次。";
+                bankMsg.className = "modal-msg error";
+            };
+            reader.readAsText(file, "UTF-8");
+            wordFileInput.value = "";
+        });
+
+        importPasteBtn.addEventListener("click", () => {
+            const text = wordPasteArea.value.trim();
+            if (!text) {
+                bankMsg.textContent = "請先貼上單字內容喔！";
+                bankMsg.className = "modal-msg error";
                 return;
             }
-
-            // 根據隨機順序取得題目
-            const currentObj = words[randomOrder[currentQuestion]];
-            const currentWord = currentObj.word;
-
-            questionNumberP.innerText = "題目 " + (currentQuestion + 1) + " / " + totalQuestions;
-            chinesePromptP.innerText = "中文提示: " + currentObj.chinese;
-
-            // 取得所有非空格字母的索引
-            let availableIndices = [];
-            for (let i = 0; i < currentWord.length; i++) {
-                if (currentWord[i] !== " ") {
-                    availableIndices.push(i);
-                }
+            const parsed = parseWordBankText(text);
+            if (parsed.length === 0) {
+                bankMsg.textContent = "解析不到有效單字，請使用「word,中文」或原本的物件格式。";
+                bankMsg.className = "modal-msg error";
+                return;
             }
-            // 決定隱藏字母的數量：至少 1 個，最多 Math.min(5, availableIndices.length - 1)
-            const maxHidden = availableIndices.length > 1 ? Math.min(5, availableIndices.length - 1) : 1;
-            const hiddenCount = Math.floor(Math.random() * maxHidden) + 1;
+            wordsBank = parsed;
+            isCustomBank = true;
+            try {
+                localStorage.setItem(STORAGE_KEYS.customBank, JSON.stringify(parsed));
+            } catch (err) { }
+            updateBankUI();
+            bankMsg.textContent = `✅ 成功匯入 ${parsed.length} 個單字！`;
+            bankMsg.className = "modal-msg ok";
+            wordPasteArea.value = "";
+        });
 
-            // 隨機挑選不重複的隱藏位置（僅從非空格索引中選取）
-            availableIndices.sort(() => Math.random() - 0.5);
-            missingIndices = availableIndices.slice(0, hiddenCount).sort((a, b) => a - b);
+        resetBankBtn.addEventListener("click", () => {
+            wordsBank = [...DEFAULT_WORDS];
+            isCustomBank = false;
+            try {
+                localStorage.removeItem(STORAGE_KEYS.customBank);
+            } catch (err) { }
+            updateBankUI();
+            bankMsg.textContent = `已還原內建精選題庫（${wordsBank.length} 個單字）。`;
+            bankMsg.className = "modal-msg ok";
+        });
 
-            // 建立英文提示：若該位置為空格則直接輸出空格，
-            // 若該位置在 missingIndices 則輸出 input，否則輸出 span 顯示字母
-            englishPromptP.innerHTML = "英文拼字: ";
-            for (let i = 0; i < currentWord.length; i++) {
-                if (currentWord[i] === " ") {
-                    englishPromptP.innerHTML += '<span>&nbsp;&nbsp;</span>';
-                } else if (missingIndices.indexOf(i) !== -1) {
-                    englishPromptP.innerHTML += '<input type="text" class="missingInput" maxlength="1" style="width:30px; display:inline-block;" />';
-                } else {
-                    englishPromptP.innerHTML += '<span>' + currentWord[i] + '</span>';
-                }
-            }
+        /* ============================================
+           Initialization
+           ============================================ */
+        initTheme();
+        initSound();
+        loadSettings();
+        loadWordBank();
 
-            // 為每個缺漏輸入框綁定 Enter 鍵事件，當所有輸入框都有值時送出答案
-            const inputs = document.querySelectorAll('#englishPrompt input');
-            inputs.forEach(input => {
-                input.addEventListener('keyup', function (e) {
-                    if (e.key === "Enter") {
-                        let allFilled = true;
-                        inputs.forEach(inp => {
-                            if (!inp.value) { allFilled = false; }
-                        });
-                        if (allFilled) {
-                            submitAnswer();
-                        }
-                    }
-                });
-            });
-
-            // 聚焦第一個空白的輸入框
-            const firstInput = document.querySelector('#englishPrompt input');
-            if (firstInput) {
-                firstInput.focus();
-            }
-
-            // 啟動計時器
-            let timeLeft = questionTime;
-            timerSpan.innerText = timeLeft;
-            clearInterval(timerInterval);
-            timerInterval = setInterval(function () {
-                timeLeft--;
-                timerSpan.innerText = timeLeft;
-                if (timeLeft <= 0) {
-                    clearInterval(timerInterval);
-                    // 時間到，記錄答案（未填的視為空白）
-                    recordAnswer();
-                    currentQuestion++;
-                    nextQuestion();
-                }
-            }, 1000);
-        }
-
-        // 記錄當前題目的答案，並儲存缺漏位置與各輸入框的內容
-        function recordAnswer() {
-            const currentObj = words[randomOrder[currentQuestion]];
-            const currentWord = currentObj.word;
-            const inputs = document.querySelectorAll('#englishPrompt input');
-            let userAnswers = [];
-            let isCorrect = true;
-            inputs.forEach((input, index) => {
-                const letter = input.value.trim().toLowerCase();
-                userAnswers.push(letter);
-                // 依照 missingIndices 的順序取得正確答案
-                const correctLetter = currentWord[missingIndices[index]].toLowerCase();
-                if (letter !== correctLetter) {
-                    isCorrect = false;
-                }
-            });
-            if (isCorrect) { score += 10; }
-            results.push({
-                chinese: currentObj.chinese,
-                word: currentObj.word,
-                missingIndices: missingIndices.slice(),  // 儲存當時的缺漏位置
-                userAnswers: userAnswers.slice(),
-                correct: isCorrect
-            });
-        }
-
-        // 提交答案
-        function submitAnswer() {
-            clearInterval(timerInterval);
-            recordAnswer();
-            currentQuestion++;
-            nextQuestion();
-        }
-
-        // 結束遊戲，顯示分數與每題檢視，並標出使用者回答錯誤的字母
-        function endGame() {
-            gameDiv.style.display = "none";
-            resultDiv.innerHTML = "遊戲結束！你的分數: " + score + " 分";
-            if (score === totalQuestions * 10) {
-                resultDiv.classList.add("win");
-            }
-
-            let reviewHTML = "<h2>答題檢視</h2>";
-            results.forEach((res, index) => {
-                // 依據原單字、缺漏位置與使用者答案還原當時題目與回答
-                let questionDisplay = "";
-                let answerDisplay = "";
-                for (let i = 0; i < res.word.length; i++) {
-                    if (res.word[i] === " ") {
-                        questionDisplay += "&nbsp;&nbsp;";
-                        answerDisplay += "&nbsp;&nbsp;";
-                    } else if (res.missingIndices.includes(i)) {
-                        questionDisplay += "_ ";
-                        const pos = res.missingIndices.indexOf(i);
-                        let userLetter = res.userAnswers[pos] || "";
-                        if (userLetter.toLowerCase() !== res.word[i].toLowerCase()) {
-                            answerDisplay += '<span style="color:red;">' + (userLetter || "-") + "</span> ";
-                        } else {
-                            answerDisplay += userLetter + " ";
-                        }
-                    } else {
-                        questionDisplay += res.word[i] + " ";
-                        answerDisplay += res.word[i] + " ";
-                    }
-                }
-                reviewHTML += '<div class="review-item ' + (res.correct ? "" : "wrong") + '">';
-                reviewHTML += "題目 " + (index + 1) + " - 中文提示: " + res.chinese + "<br>";
-                reviewHTML += "當時題目: " + questionDisplay + "<br>";
-                reviewHTML += "您的回答: " + answerDisplay + "<br>";
-                reviewHTML += "正確答案: " + res.word;
-                reviewHTML += "</div>";
-            });
-            reviewDiv.innerHTML = reviewHTML;
-            document.getElementById('start').style.display = "block";
-            startBtn.innerText = "再玩一次";
+        if (!supportsSpeech) {
+            audioControls.style.display = "none";
+            feedbackAudioBtn.style.display = "none";
+            audioUnsupportedHint.style.display = "block";
         }
     </script>
 </body>
